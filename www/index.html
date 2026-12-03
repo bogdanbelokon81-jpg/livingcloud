@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LivingCloud</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Одна чёрно-белая тема: гравюра облака, крупная антиква, моноширинные подписи */
+:root{color-scheme:dark;--bg:#000;--fg:#f4f4f4;--acc:#f4f4f4;--on:#000;--panel:color-mix(in srgb,var(--fg) 4%,var(--bg));--muted:color-mix(in srgb,var(--fg) 55%,var(--bg));--line:color-mix(in srgb,var(--fg) 18%,var(--bg));
+  --serif:"Cormorant Garamond","Palatino Linotype",Georgia,serif;--sans:"Manrope","Segoe UI",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);padding-bottom:130px}
+::selection{background:var(--acc);color:var(--on)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:99px;padding:7px 18px;transition:background .2s,color .2s,border-color .2s}
+button:hover{border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.solid{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
+.solid:hover{background:var(--bg);color:var(--acc)}
+input[type=search],input[type=text],input[type=file],textarea{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 12px}
+input:focus,textarea:focus{border-color:var(--acc)}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:16px;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,var(--acc) var(--v,0%),color-mix(in srgb,var(--fg) 30%,var(--bg)) var(--v,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:var(--acc)}
+a{color:inherit}
+
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:14px clamp(16px,4vw,56px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font:italic 500 26px/1 var(--serif);text-decoration:none}
+nav{display:flex;gap:22px;margin-right:auto;overflow-x:auto}
+nav a{font:12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap}
+nav a:hover,nav a[aria-current=page]{color:var(--acc)}
+nav a[aria-current=page]{border-color:var(--acc)}
+#search{flex:0 1 190px}
+
+.hero{position:relative;height:clamp(340px,62vh,620px);overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;background:radial-gradient(ellipse at 65% 45%,color-mix(in srgb,var(--acc) 25%,var(--bg)),var(--bg) 65%)}
+.hero-in{position:absolute;inset:auto 0 0;padding:0 clamp(16px,4vw,56px) 34px}
+.hero h1{margin:0;font:300 clamp(66px,13.5vw,200px)/.82 var(--serif);letter-spacing:-.035em;text-shadow:0 0 28px var(--bg)}
+html[data-mono] .hero h1{mix-blend-mode:difference;text-shadow:none}
+.hero h1 em{display:block;font-weight:300;padding-left:.75em}
+.hero-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:26px}
+.hero-row p{margin:0 auto 0 0;font:12px var(--mono);max-width:46ch;text-shadow:0 0 8px var(--bg),0 0 3px var(--bg)}
+.hero-row button{background:var(--bg)}
+.hero-row .solid{background:var(--acc)}
+.ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:10px 0;font:italic 300 24px var(--serif)}
+.ticker span{display:inline-block;animation:run 70s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+
+main{padding:0 clamp(16px,4vw,56px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:28px}
+.chips button{font:12px var(--mono)}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#notice{min-height:1.5em;margin:14px 0 0;font:12px var(--mono);color:var(--muted)}
+.sec{padding-top:44px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+.sec-head h2{margin:0;font:italic 300 clamp(36px,5vw,62px)/1 var(--serif);overflow-wrap:anywhere;min-width:0}
+.sec-head small{font:12px var(--mono);color:var(--muted);margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:34px 20px}
+@media (max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}}
+.card{min-width:0;display:flex;flex-direction:column;gap:8px}
+.art{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--panel)}
+.art img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .35s}
+.art:hover img,.art:focus-visible img{transform:scale(1.08)}
+.card.on .art{border-color:var(--acc)}
+.card.on .art img{filter:grayscale(1) invert(1)}
+.art i{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.25s}
+.art:hover i,.art:focus-visible i,.card.on .art i{opacity:1;transform:none}
+@media (hover:none){.art i{opacity:1;transform:none}}
+svg.ic{width:18px;height:18px;fill:currentColor}
+.badge{position:absolute;left:0;top:0;background:var(--bg);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px}
+.card h3{margin:2px 0 0;font:600 20px/1.1 var(--serif);overflow-wrap:anywhere}
+.card .who{font:11px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.acts button{font-size:12px;padding:2px 11px}
+.acts button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.pill{font:12px var(--mono);border:1px solid var(--line);border-radius:99px;padding:8px 16px;text-decoration:none;white-space:nowrap}
+.pill:hover{border-color:var(--acc)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;padding-top:30px}
+.panel{display:grid;gap:14px;align-content:start;min-width:0}
+.panel h2{margin:0;font:italic 300 40px/1 var(--serif)}
+.hint{margin:0;font:12px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.empty a{font:14px var(--sans);color:var(--acc)}
+.empty{padding:60px 0;text-align:center;font:italic 300 28px var(--serif);color:var(--muted)}
+.row{display:flex;gap:8px}
+.row button{white-space:nowrap}
+
+#player{position:fixed;inset:auto 0 0;z-index:10;background:var(--bg);border-top:1px solid var(--acc)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:8px 28px;align-items:center;padding:12px clamp(16px,3vw,36px) 14px}
+.now{min-width:0}
+.now b{display:block;font:600 20px/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now span{display:block;font:11px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid{display:grid;gap:4px;min-width:0}
+.ctls{display:flex;justify-content:center;gap:6px;align-items:center}
+.ctl{border:0;width:36px;height:36px;padding:0;display:grid;place-items:center;color:var(--muted)}
+.ctl:hover,.ctl[aria-pressed=true]{color:var(--acc)}
+.ctl[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 22%,var(--bg))}
+#toggle{width:42px;height:42px;background:var(--acc);color:var(--on);border-radius:50%}
+#repeat{position:relative}
+#repeat[data-mode=one]::after{content:"1";position:absolute;right:3px;top:0;font:10px var(--mono)}
+.seek{display:flex;gap:12px;align-items:center;font:11px var(--mono)}
+.seek input{flex:1;min-width:0}
+.right{display:flex;justify-content:flex-end;gap:12px;align-items:center}
+.right input{width:90px}
+@media (max-width:760px){body{padding-bottom:190px}.pgrid{grid-template-columns:minmax(0,1fr) auto}.mid{grid-column:1/-1;grid-row:2}.right input{display:none}#search{flex:1 1 100%}nav{max-width:100%}}
+
+#dock{position:fixed;right:16px;bottom:122px;z-index:9;width:min(370px,calc(100% - 32px));background:var(--bg);border:1px solid var(--acc)}
+#dock header{display:flex;gap:10px;align-items:center;padding:6px 8px 6px 12px;font:11px var(--mono)}
+#dock header a{margin-left:auto}
+#dock header button{font:11px var(--mono);padding:1px 10px}
+#frame{height:166px;overflow:hidden;filter:grayscale(1) contrast(1.05)}
+#dock.small #frame{height:0}
+#frame iframe{display:block;width:100%;height:166px;border:0}
+@media (max-width:760px){#dock{bottom:182px}}
+
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--acc);border-radius:0;width:min(540px,calc(100% - 28px));max-height:86vh;padding:26px}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+dialog h2{margin:0 0 18px;font:italic 300 36px/1 var(--serif);overflow-wrap:anywhere}
+dialog form,.field{display:grid;gap:14px}
+.field{gap:5px;font:11px var(--mono);color:var(--muted)}
+.field input,.field textarea{color:var(--fg);font:14px var(--sans)}
+.btns{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.check{display:flex;gap:10px;align-items:center;font:14px var(--sans);color:var(--fg);overflow-wrap:anywhere}
+input[type=checkbox]{accent-color:var(--acc)}
+#uperr{margin:0;border-left:2px solid var(--acc);padding-left:10px}
+#wave{display:block;width:100%;height:90px;margin-bottom:16px;cursor:pointer}
+.comment{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:9px 0}
+.comment span{flex:1;min-width:0;overflow-wrap:anywhere}
+.comment button{font:11px var(--mono);padding:0 9px}
+body.dragging::after{content:"Отпусти файл";position:fixed;inset:12px;border:1px dashed var(--acc);background:color-mix(in srgb,var(--bg) 93%,transparent);display:grid;place-items:center;font:italic 300 64px var(--serif);z-index:30;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1;padding:9px;font:12px var(--mono)}.tabs button[aria-selected=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.fxrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}.fxrow button{padding:14px 8px;font:12px var(--mono)}.fxrow button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+#garland{position:fixed;left:0;right:0;top:0;height:34px;pointer-events:none;z-index:41;display:none;border-top:2px solid #2a2a2a}
+html[data-ny] #garland{display:flex;justify-content:space-around}
+#garland i{width:9px;height:14px;border-radius:50% 50% 55% 55%;margin-top:2px;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:blink 1.1s infinite alternate;animation-delay:var(--d)}
+@keyframes blink{from{opacity:.25}to{opacity:1}}
+@keyframes nyflow{to{background-position:300% 0}}
+html[data-ny] .hero h1{background:linear-gradient(90deg,#ff2fb3,#ffe14d,#38f9d7,#7b5cff,#ff2fb3);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:nyflow 5s linear infinite}
+
+.art::after{content:"";position:absolute;inset:0;background:var(--acc);mix-blend-mode:multiply;pointer-events:none}
+.art i,.badge{z-index:1}
+html[data-light] .art::after{display:none}
+html[data-light] .art img{filter:grayscale(1) invert(1) contrast(1.1)}
+html[data-light] .card.on .art img{filter:grayscale(1) contrast(1.1)}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.swatch{display:flex;gap:10px;align-items:center;border-radius:4px;padding:10px;text-align:left;font:12px var(--mono)}
+.swatch[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.sw{display:flex;flex:none;border:1px solid var(--line)}
+.sw i{width:14px;height:28px}
+.colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+input[type=color]{width:100%;height:42px;padding:2px;background:var(--bg);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">LivingCloud</a>
+  <nav aria-label="Разделы"><a href="#home">Облако</a><a href="#likes">Лайки</a><a href="#playlists">Плейлисты</a><a href="#friends">Друзья</a><a href="#mine">Моё</a></nav>
+  <input type="search" id="search" placeholder="Поиск по трекам и артистам" aria-label="Поиск">
+  <a class="pill" id="scsearch" target="_blank" rel="noopener" href="https://soundcloud.com/search">Найти на SoundCloud ↗</a>
+  <button id="themeBtn">Тема</button>
+  <button class="solid" id="addBtn">Добавить</button>
+</header>
+
+<section class="hero" id="hero">
+  <canvas id="cloud" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <h1>Living<em>Cloud</em></h1>
+    <div class="hero-row">
+      <p>Сотни треков, десятки плейлистов и страницы артистов целиком: грусть, losercore, хайпер, рэйдж и всё старое, что снова у всех в ушах.</p>
+      <button class="solid" id="shuffleAll">Слушать вперемешку</button>
+    </div>
+  </div>
+</section>
+<div class="ticker" id="ticker" aria-hidden="true"><span></span></div>
+<main><p id="notice" role="status"></p><div id="view"></div></main>
+
+<aside id="dock" hidden aria-label="Плеер SoundCloud">
+  <header><span>играет через SoundCloud</span><a id="sclink" target="_blank" rel="noopener">открыть</a><button id="fold">свернуть</button></header>
+  <div id="frame"></div>
+</aside>
+
+<div id="player">
+  <div class="pgrid">
+    <div class="now" aria-live="polite"><b id="ntitle">Тишина</b><span id="nartist">выбери трек</span></div>
+    <div class="mid">
+      <div class="ctls">
+        <button class="ctl" id="shuffle" aria-pressed="false" aria-label="Перемешать"><svg class="ic" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8h-2l-3 4-1.5-2L14 6h3zM3 6h4l7 10h3v-3l4 4-4 4v-3h-4L6 8H3zm0 10h3l1.5-2L9 16l-2 2H3z"/></svg></button>
+        <button class="ctl" id="prev" aria-label="Предыдущий"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+        <button class="ctl" id="toggle" aria-label="Играть"></button>
+        <button class="ctl" id="next" aria-label="Следующий"><svg class="ic" viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5l11 7-11 7z"/></svg></button>
+        <button class="ctl" id="repeat" aria-pressed="false" aria-label="Повтор: выключен"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6h10V3l4 4-4 4V8H7v4H5V8a2 2 0 0 1 2-2zm10 12H7v3l-4-4 4-4v3h10v-4h2v4a2 2 0 0 1-2 2z"/></svg></button>
+      </div>
+      <div class="seek"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Позиция в треке"><span id="dur">0:00</span></div>
+    </div>
+    <div class="right"><button id="noteBtn" disabled>Заметки</button><input type="range" id="volume" min="0" max="100" aria-label="Громкость"></div>
+  </div>
+</div>
+
+<dialog id="add" aria-labelledby="addh">
+  <h2 id="addh">Добавить в облако</h2>
+  <form id="addform">
+    <label class="field">Ссылки на SoundCloud, по одной в строке. Найди трек или артиста кнопкой «Найти на SoundCloud», скопируй адрес и вставь сюда. Страница артиста играет все его треки.<textarea id="links" rows="4" placeholder="https://soundcloud.com/артист/трек"></textarea></label>
+    <label class="field">Или аудиофайлы с компьютера<input type="file" id="file" accept="audio/*" multiple></label>
+    <label class="field">Автор для файлов<input type="text" id="fartist" maxlength="60"></label>
+    <p id="uperr" role="alert" hidden></p>
+    <div class="btns"><button type="button" id="addcancel">Отмена</button><button class="solid" id="addsave">Добавить</button></div>
+  </form>
+</dialog>
+
+<dialog id="pldlg" aria-labelledby="plh">
+  <h2 id="plh">В плейлист</h2>
+  <div class="field" id="pllist"></div>
+  <form id="plform" style="margin-top:16px">
+    <div class="row"><input type="text" id="plname" maxlength="60" placeholder="Новый плейлист" aria-label="Название нового плейлиста"><button>Создать</button></div>
+    <div class="btns"><button type="button" class="solid" id="plclose">Готово</button></div>
+  </form>
+</dialog>
+
+<dialog id="notes" aria-labelledby="noteh">
+  <h2 id="noteh"></h2>
+  <canvas id="wave" aria-label="Звуковая волна, нажми для перемотки"></canvas>
+  <form id="noteform"><div class="row"><input type="text" id="notetext" maxlength="200" placeholder="Заметка к этому моменту" aria-label="Текст заметки"><button>Сохранить</button></div></form>
+  <div id="notelist" style="margin-top:16px"></div>
+  <div class="btns"><button id="noteclose">Закрыть</button></div>
+</dialog>
+
+<dialog id="themedlg" aria-labelledby="themeh">
+  <h2 id="themeh">Тема</h2>
+  <div class="tabs" role="tablist"><button role="tab" id="tabc" aria-selected="true">Цвета</button><button role="tab" id="tabf" aria-selected="false">Эффекты</button></div>
+  <div id="panc"><div class="themes" id="themelist"></div>
+  <div class="field">Свои цвета
+    <div class="colors">
+      <label class="field">Фон<input type="color" id="cbg"></label>
+      <label class="field">Текст<input type="color" id="cfg"></label>
+      <label class="field">Акцент<input type="color" id="cacc"></label>
+    </div>
+  </div></div>
+  <div id="panf" hidden>
+    <div class="fxrow" id="fxmode"><button data-m="off">Выкл</button><button data-m="snow">❄ Снег</button><button data-m="rain">Дождь</button></div>
+    <label class="field">Сколько частиц<input type="range" id="fxdens" min="1" max="5" step="1"></label>
+  </div>
+  <div class="btns"><button class="solid" id="themeclose">Готово</button></div>
+</dialog>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="garland" aria-hidden="true"></div>
+<audio id="audio" preload="auto"></audio>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const audio = $('audio');
+const ICON_PLAY = '<svg class="ic" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+const ICON_PAUSE = '<svg class="ic" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const BARS = 160;
+
+/* ---------- темы ---------- */
+const THEMES = {
+  mono:{name:'Чёрно-белая', bg:'#000000', fg:'#f4f4f4', acc:'#f4f4f4'},
+  yellow:{name:'Чёрно-жёлтая', bg:'#000000', fg:'#fff4c2', acc:'#ffd400'},
+  blue:{name:'Чёрно-синяя', bg:'#01030c', fg:'#e4ecff', acc:'#2f6bff'},
+  red:{name:'Чёрно-красная', bg:'#070000', fg:'#ffe6e3', acc:'#ff2d2d'},
+  light:{name:'Белая', bg:'#f4f4f4', fg:'#0a0a0a', acc:'#0a0a0a'},
+  ny:{name:'Новый год (дикая)', bg:'#0a0222', fg:'#fff1fb', acc:'#ff2fb3'}
+};
+const HEX = /^#[0-9a-f]{6}$/i;
+const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const lum = h => { const [r, g, b] = rgbOf(h).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+let theme = {key:'mono', ...THEMES.mono}, themeRGB = {bg:rgbOf('#000000'), acc:rgbOf('#f4f4f4')};
+let nyTimer = 0, nyH = 320;
+const hsl = h => { const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (.5 - .5 * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+function nyHue(on) {
+  clearInterval(nyTimer); nyTimer = 0;
+  if (!on || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  nyTimer = setInterval(() => { nyH = (nyH + 3) % 360; const c = hsl(nyH); document.documentElement.style.setProperty('--acc', c); themeRGB.acc = rgbOf(c); }, 90);
+}
+function applyTheme(t, persist) {
+  const r = document.documentElement, st = r.style;
+  st.setProperty('--bg', t.bg); st.setProperty('--fg', t.fg); st.setProperty('--acc', t.acc);
+  st.setProperty('--on', lum(t.acc) > .45 ? '#000' : '#fff'); r.toggleAttribute('data-mono', t.key === 'mono'); r.toggleAttribute('data-ny', t.key === 'ny'); nyHue(t.key === 'ny');
+  const light = lum(t.bg) > .4; r.toggleAttribute('data-light', light); st.colorScheme = light ? 'light' : 'dark';
+  theme = t; themeRGB = {bg:rgbOf(t.bg), acc:rgbOf(t.acc)};
+  if (persist) { try { localStorage.setItem('livingcloud-theme', JSON.stringify(t)); } catch (e) {} }
+}
+applyTheme(theme);
+try {
+  const saved = JSON.parse(localStorage.getItem('livingcloud-theme') || 'null');
+  if (saved && saved.key === 'ny') applyTheme({key:'ny', ...THEMES.ny});
+  else if (saved && HEX.test(saved.bg) && HEX.test(saved.fg) && HEX.test(saved.acc)) applyTheme({key:THEMES[saved.key] ? saved.key : 'custom', name:'', bg:saved.bg, fg:saved.fg, acc:saved.acc});
+} catch (e) {}
+const CATALOG = [{"id":"sc:s0rrowmusic/unhappy","cat":"sad","artist":"s0rrow","title":"unhappy","url":"https://soundcloud.com/s0rrowmusic/unhappy","set":false},{"id":"sc:s0rrowmusic/unhappy-slowed","cat":"sad","artist":"s0rrow","title":"unhappy (slowed)","url":"https://soundcloud.com/s0rrowmusic/unhappy-slowed","set":false},{"id":"sc:d4vddd/romantic-homicide-1","cat":"sad","artist":"d4vd","title":"Romantic Homicide","url":"https://soundcloud.com/d4vddd/romantic-homicide-1","set":false},{"id":"sc:salviapalth/i-was-all-over-her-remaster","cat":"sad","artist":"salvia palth","title":"i was all over her (remaster)","url":"https://soundcloud.com/salviapalth/i-was-all-over-her-remaster","set":false},{"id":"sc:lil_peep/star-shopping","cat":"sad","artist":"Lil Peep","title":"Star Shopping","url":"https://soundcloud.com/lil_peep/star-shopping","set":false},{"id":"sc:tv-girl/09-lovers-rock","cat":"sad","artist":"TV Girl","title":"Lovers Rock","url":"https://soundcloud.com/tv-girl/09-lovers-rock","set":false},{"id":"sc:thisisduster/inside-out-1","cat":"sad","artist":"Duster","title":"Inside Out","url":"https://soundcloud.com/thisisduster/inside-out-1","set":false},{"id":"sc:awerewatherealest/losercore-feat-styxvii","cat":"loser","artist":"awerewa","title":"losercore (feat. STYXVII)","url":"https://soundcloud.com/awerewatherealest/losercore-feat-styxvii","set":false},{"id":"sc:lprn/losercore-freestyle-prod-me","cat":"loser","artist":"lprn.chan!","title":"Losercore (freestyle)","url":"https://soundcloud.com/lprn/losercore-freestyle-prod-me","set":false},{"id":"sc:tamami-134163513/sets/losercore","cat":"loser","artist":"Tamami","title":"Losercore · подборка","url":"https://soundcloud.com/tamami-134163513/sets/losercore","set":true},{"id":"sc:mason-alpert-99798946/sets/loser-core","cat":"loser","artist":"Mason Alpert","title":"Losercore · подборка","url":"https://soundcloud.com/mason-alpert-99798946/sets/loser-core","set":true},{"id":"sc:reign-aliban/sets/losercore","cat":"loser","artist":"Reign Aliban","title":"Losercore · подборка","url":"https://soundcloud.com/reign-aliban/sets/losercore","set":true},{"id":"sc:smallf1shy/sets/losercore","cat":"loser","artist":"smallf1shy","title":"Losercore · подборка","url":"https://soundcloud.com/smallf1shy/sets/losercore","set":true},{"id":"sc:toryn-225481045/sets/loser-core","cat":"loser","artist":"Toryn","title":"Losercore · подборка","url":"https://soundcloud.com/toryn-225481045/sets/loser-core","set":true},{"id":"sc:izumrud-236277448/sets/losercore","cat":"loser","artist":"Izumrud","title":"Losercore · подборка","url":"https://soundcloud.com/izumrud-236277448/sets/losercore","set":true},{"id":"sc:ensistnplaylist/sets/losercore-me-playlist","cat":"loser","artist":"enss","title":"Losercore · подборка","url":"https://soundcloud.com/ensistnplaylist/sets/losercore-me-playlist","set":true},{"id":"sc:2hollis/posterboy","cat":"new","artist":"2hollis","title":"poster boy","url":"https://soundcloud.com/2hollis/posterboy","set":false},{"id":"sc:2hollis/girl","cat":"new","artist":"2hollis","title":"girl","url":"https://soundcloud.com/2hollis/girl","set":false},{"id":"sc:2hollis/daisy","cat":"new","artist":"2hollis","title":"Daisy","url":"https://soundcloud.com/2hollis/daisy","set":false},{"id":"sc:2hollis/the-lady-in-red","cat":"new","artist":"2hollis","title":"The Lady In Red","url":"https://soundcloud.com/2hollis/the-lady-in-red","set":false},{"id":"sc:2hollis/spring-love-me","cat":"new","artist":"2hollis","title":"Spring (Love Me)","url":"https://soundcloud.com/2hollis/spring-love-me","set":false},{"id":"sc:2hollis/hurt","cat":"new","artist":"2hollis","title":"Hurt","url":"https://soundcloud.com/2hollis/hurt","set":false},{"id":"sc:2hollis/sophie","cat":"new","artist":"2hollis","title":"Sophie","url":"https://soundcloud.com/2hollis/sophie","set":false},{"id":"sc:2hollis/heaven-speaker","cat":"new","artist":"2hollis","title":"Heaven Speaker","url":"https://soundcloud.com/2hollis/heaven-speaker","set":false},{"id":"sc:2hollis/sets/2hollis-white-tiger","cat":"new","artist":"2hollis","title":"white tiger · альбом","url":"https://soundcloud.com/2hollis/sets/2hollis-white-tiger","set":true},{"id":"sc:nettspend/nite-nite","cat":"new","artist":"Nettspend","title":"nite nite","url":"https://soundcloud.com/nettspend/nite-nite","set":false},{"id":"sc:nettspend/get-guap","cat":"new","artist":"Nettspend","title":"Get Guap","url":"https://soundcloud.com/nettspend/get-guap","set":false},{"id":"sc:nettspend/shut-up-1","cat":"new","artist":"Nettspend","title":"Shut Up","url":"https://soundcloud.com/nettspend/shut-up-1","set":false},{"id":"sc:nettspend/plan-b-1","cat":"new","artist":"Nettspend","title":"plan b","url":"https://soundcloud.com/nettspend/plan-b-1","set":false},{"id":"sc:nettspend/stressed-1","cat":"new","artist":"Nettspend","title":"stressed","url":"https://soundcloud.com/nettspend/stressed-1","set":false},{"id":"sc:nettspend/ll50","cat":"new","artist":"Nettspend","title":"LL50","url":"https://soundcloud.com/nettspend/ll50","set":false},{"id":"sc:osamason/off-that","cat":"new","artist":"OsamaSon","title":"off that!","url":"https://soundcloud.com/osamason/off-that","set":false},{"id":"sc:osamason/rehhab","cat":"new","artist":"OsamaSon","title":"Rehhab","url":"https://soundcloud.com/osamason/rehhab","set":false},{"id":"sc:osamason/summer-sixteen","cat":"new","artist":"OsamaSon","title":"Summer Sixteen","url":"https://soundcloud.com/osamason/summer-sixteen","set":false},{"id":"sc:osamason/osamason-horses","cat":"new","artist":"OsamaSon","title":"horses","url":"https://soundcloud.com/osamason/osamason-horses","set":false},{"id":"sc:0samason/mine","cat":"new","artist":"OsamaSon","title":"mine","url":"https://soundcloud.com/0samason/mine","set":false},{"id":"sc:0samason/100-blues","cat":"new","artist":"OsamaSon","title":"100 blues","url":"https://soundcloud.com/0samason/100-blues","set":false},{"id":"sc:0samason/home","cat":"new","artist":"OsamaSon","title":"home","url":"https://soundcloud.com/0samason/home","set":false},{"id":"sc:0samason/back-in-action-4","cat":"new","artist":"OsamaSon","title":"back in action","url":"https://soundcloud.com/0samason/back-in-action-4","set":false},{"id":"sc:janeremover/magic-x2","cat":"new","artist":"Jane Remover","title":"Magic I Want U","url":"https://soundcloud.com/janeremover/magic-x2","set":false},{"id":"sc:janeremover/turn-up-or-die","cat":"new","artist":"Jane Remover","title":"TURN UP OR DIE","url":"https://soundcloud.com/janeremover/turn-up-or-die","set":false},{"id":"sc:janeremover/fadeoutz","cat":"new","artist":"Jane Remover","title":"Fadeoutz","url":"https://soundcloud.com/janeremover/fadeoutz","set":false},{"id":"sc:janeremover/music-baby","cat":"new","artist":"Jane Remover","title":"Music Baby","url":"https://soundcloud.com/janeremover/music-baby","set":false},{"id":"sc:janeremover/beauty-sleep","cat":"new","artist":"Jane Remover","title":"Beauty Sleep","url":"https://soundcloud.com/janeremover/beauty-sleep","set":false},{"id":"sc:janeremover/twice-removed","cat":"new","artist":"Jane Remover","title":"TWICE REMOVED","url":"https://soundcloud.com/janeremover/twice-removed","set":false},{"id":"sc:janeremover/the-1","cat":"new","artist":"Jane Remover","title":"The 1","url":"https://soundcloud.com/janeremover/the-1","set":false},{"id":"sc:janeremover/misplace-2026","cat":"new","artist":"Jane Remover","title":"Misplace","url":"https://soundcloud.com/janeremover/misplace-2026","set":false},{"id":"sc:fakemink/easter-pink-prod-suzy-sheer","cat":"new","artist":"fakemink","title":"Easter Pink","url":"https://soundcloud.com/fakemink/easter-pink-prod-suzy-sheer","set":false},{"id":"sc:snowstrippers/under-your-spell-1","cat":"new","artist":"Snow Strippers","title":"Under Your Spell","url":"https://soundcloud.com/snowstrippers/under-your-spell-1","set":false},{"id":"sc:crystal-castles/kerosene","cat":"old","artist":"Crystal Castles","title":"Kerosene","url":"https://soundcloud.com/crystal-castles/kerosene","set":false},{"id":"sc:crystal-castles/crystal-castles-kerosene-valy","cat":"old","artist":"Crystal Castles","title":"Kerosene (Valy Mo remix)","url":"https://soundcloud.com/crystal-castles/crystal-castles-kerosene-valy","set":false},{"id":"sc:molchatdoma/ucypjtb8gi6k","cat":"old","artist":"Молчат Дома","title":"Судно (Борис Рыжий)","url":"https://soundcloud.com/molchatdoma/ucypjtb8gi6k","set":false},{"id":"sc:mareux/the-perfect-girl","cat":"old","artist":"Mareux","title":"The Perfect Girl","url":"https://soundcloud.com/mareux/the-perfect-girl","set":false},{"id":"sc:mareux/the-perfect-girl-soft-kill","cat":"old","artist":"Mareux","title":"The Perfect Girl (Soft Kill remix)","url":"https://soundcloud.com/mareux/the-perfect-girl-soft-kill","set":false},{"id":"sc:sidewalksandskeletons/goth","cat":"old","artist":"Sidewalks and Skeletons","title":"GOTH","url":"https://soundcloud.com/sidewalksandskeletons/goth","set":false},{"id":"sc:yung-lean-doer/kyoto-prod-yung-gud","cat":"old","artist":"Yung Lean","title":"Kyoto","url":"https://soundcloud.com/yung-lean-doer/kyoto-prod-yung-gud","set":false},{"id":"sc:g59/paris","cat":"old","artist":"$uicideboy$","title":"PARIS","url":"https://soundcloud.com/g59/paris","set":false},{"id":"sc:semataryy/05-sematary-mordor-prod","cat":"old","artist":"Sematary","title":"Mordor","url":"https://soundcloud.com/semataryy/05-sematary-mordor-prod","set":false},{"id":"sc:kordhell/murder-in-my-mind","cat":"old","artist":"Kordhell","title":"MURDER IN MY MIND","url":"https://soundcloud.com/kordhell/murder-in-my-mind","set":false},{"id":"sc:kordhell/murder-in-my-mind-sowed-reverb","cat":"old","artist":"Kordhell","title":"MURDER IN MY MIND (slowed)","url":"https://soundcloud.com/kordhell/murder-in-my-mind-sowed-reverb","set":false},{"id":"sc:him/join-me-in-death-1","cat":"old","artist":"HIM","title":"Join Me (In Death)","url":"https://soundcloud.com/him/join-me-in-death-1","set":false},{"id":"sc:uiceheidd/lucid-dreams-forget-me","cat":"sad","artist":"Juice WRLD","title":"Lucid Dreams","url":"https://soundcloud.com/uiceheidd/lucid-dreams-forget-me","set":false},{"id":"sc:cigarettesaftersex/cry-1","cat":"sad","artist":"Cigarettes After Sex","title":"Cry","url":"https://soundcloud.com/cigarettesaftersex/cry-1","set":false},{"id":"sc:cigarettesaftersex/k","cat":"sad","artist":"Cigarettes After Sex","title":"K.","url":"https://soundcloud.com/cigarettesaftersex/k","set":false},{"id":"sc:beachhouse/space-song","cat":"sad","artist":"Beach House","title":"Space Song","url":"https://soundcloud.com/beachhouse/space-song","set":false},{"id":"sc:radiohead/creep-3","cat":"sad","artist":"Radiohead","title":"Creep","url":"https://soundcloud.com/radiohead/creep-3","set":false},{"id":"sc:theweeknd/prisoner","cat":"sad","artist":"The Weeknd","title":"Prisoner (feat. Lana Del Rey)","url":"https://soundcloud.com/theweeknd/prisoner","set":false},{"id":"sc:joy-division-3/love-will-tear-us-apart","cat":"sad","artist":"Joy Division","title":"Love Will Tear Us Apart","url":"https://soundcloud.com/joy-division-3/love-will-tear-us-apart","set":false},{"id":"sc:100gecs/mememe","cat":"hyper","artist":"100 gecs","title":"mememe","url":"https://soundcloud.com/100gecs/mememe","set":false},{"id":"sc:100gecs/gec-2-u","cat":"hyper","artist":"100 gecs","title":"gec 2 Ü","url":"https://soundcloud.com/100gecs/gec-2-u","set":false},{"id":"sc:100gecs/gecgecgec","cat":"hyper","artist":"100 gecs","title":"gecgecgec","url":"https://soundcloud.com/100gecs/gecgecgec","set":false},{"id":"sc:100gecs/800db-cloud","cat":"hyper","artist":"100 gecs","title":"800 db cloud","url":"https://soundcloud.com/100gecs/800db-cloud","set":false},{"id":"sc:100gecs/run-away","cat":"hyper","artist":"100 gecs","title":"Runaway","url":"https://soundcloud.com/100gecs/run-away","set":false},{"id":"sc:100gecs/757a1","cat":"hyper","artist":"100 gecs","title":"757","url":"https://soundcloud.com/100gecs/757a1","set":false},{"id":"sc:1glaive/the-troubles","cat":"hyper","artist":"glaive","title":"The Troubles","url":"https://soundcloud.com/1glaive/the-troubles","set":false},{"id":"sc:1glaive/we-dont-leave-the-house-7","cat":"hyper","artist":"glaive","title":"We Don't Leave the House","url":"https://soundcloud.com/1glaive/we-dont-leave-the-house-7","set":false},{"id":"sc:ericdoa/soundwhore","cat":"hyper","artist":"ericdoa","title":"Soundwhore","url":"https://soundcloud.com/ericdoa/soundwhore","set":false},{"id":"sc:ericdoa/sweet-tooth","cat":"hyper","artist":"ericdoa","title":"sweet tooth","url":"https://soundcloud.com/ericdoa/sweet-tooth","set":false},{"id":"sc:brakence/teeth","cat":"hyper","artist":"brakence","title":"teeth","url":"https://soundcloud.com/brakence/teeth","set":false},{"id":"sc:brakence/with-or-without-it","cat":"hyper","artist":"brakence","title":"With Or Without it","url":"https://soundcloud.com/brakence/with-or-without-it","set":false},{"id":"sc:brakence/hypochondriac","cat":"hyper","artist":"brakence","title":"hypochondriac","url":"https://soundcloud.com/brakence/hypochondriac","set":false},{"id":"sc:c0ncernn/sets/dariacore","cat":"hyper","artist":"leroy","title":"Dariacore · подборка","url":"https://soundcloud.com/c0ncernn/sets/dariacore","set":true},{"id":"sc:xhera-381465080/sets/the-dariacore-songs-of-all","cat":"hyper","artist":"Xhera","title":"Dariacore · подборка","url":"https://soundcloud.com/xhera-381465080/sets/the-dariacore-songs-of-all","set":true},{"id":"sc:eyeloveu/sets/dariacore-2","cat":"hyper","artist":"EyeLoveU","title":"Dariacore · подборка","url":"https://soundcloud.com/eyeloveu/sets/dariacore-2","set":true},{"id":"sc:arnas-crow/sets/dariacore-2","cat":"hyper","artist":"arnas crow","title":"Dariacore · подборка","url":"https://soundcloud.com/arnas-crow/sets/dariacore-2","set":true},{"id":"sc:ghostemane/ghostemane-swan","cat":"rage","artist":"GHOSTEMANE","title":"Swan","url":"https://soundcloud.com/ghostemane/ghostemane-swan","set":false},{"id":"sc:ghostemane/ai","cat":"rage","artist":"GHOSTEMANE","title":"AI","url":"https://soundcloud.com/ghostemane/ai","set":false},{"id":"sc:ghostemane/ghostemane-mercury-retrograde","cat":"rage","artist":"GHOSTEMANE","title":"Mercury: Retrograde","url":"https://soundcloud.com/ghostemane/ghostemane-mercury-retrograde","set":false},{"id":"sc:liluzivert/xo-tour-llif3-1","cat":"rage","artist":"Lil Uzi Vert","title":"XO Tour Llif3","url":"https://soundcloud.com/liluzivert/xo-tour-llif3-1","set":false},{"id":"sc:xavierwulf/xavier-wulf-bones-morningdew","cat":"rage","artist":"Xavier Wulf","title":"MorningDew (с Bones)","url":"https://soundcloud.com/xavierwulf/xavier-wulf-bones-morningdew","set":false},{"id":"sc:xavierwulf/xavier-wulf-bones-winter","cat":"rage","artist":"Xavier Wulf","title":"Winter (с Bones)","url":"https://soundcloud.com/xavierwulf/xavier-wulf-bones-winter","set":false},{"id":"sc:xavierwulf/bones-x-wulf","cat":"rage","artist":"Xavier Wulf","title":"鈍ら墓地 (с Bones)","url":"https://soundcloud.com/xavierwulf/bones-x-wulf","set":false},{"id":"sc:thaiboy-digital/idgaf-prod-gud-whitearmor","cat":"rage","artist":"Thaiboy Digital","title":"IDGAF","url":"https://soundcloud.com/thaiboy-digital/idgaf-prod-gud-whitearmor","set":false},{"id":"sc:gravityboys/thaiboy-digital-b-with-u","cat":"rage","artist":"Thaiboy Digital","title":"B With U","url":"https://soundcloud.com/gravityboys/thaiboy-digital-b-with-u","set":false},{"id":"sc:gravityboys/letgo","cat":"rage","artist":"Thaiboy Digital","title":"Let go","url":"https://soundcloud.com/gravityboys/letgo","set":false},{"id":"sc:gravityboys/thaiboy-digital-climbing","cat":"rage","artist":"Thaiboy Digital","title":"Climbing","url":"https://soundcloud.com/gravityboys/thaiboy-digital-climbing","set":false},{"id":"sc:bladee-sc/blondie","cat":"rage","artist":"Bladee","title":"Blondie","url":"https://soundcloud.com/bladee-sc/blondie","set":false},{"id":"sc:bladee-sc/sets/cold-visions-3","cat":"rage","artist":"Bladee","title":"Cold Visions · подборка","url":"https://soundcloud.com/bladee-sc/sets/cold-visions-3","set":true},{"id":"sc:user-950136271/sets/entire-bladee-discography","cat":"rage","artist":"ryqns","title":"Вся дискография Bladee","url":"https://soundcloud.com/user-950136271/sets/entire-bladee-discography","set":true},{"id":"sc:undergroundplaylists/sets/plug","cat":"rage","artist":"Underground Playlists","title":"Plug · подборка","url":"https://soundcloud.com/undergroundplaylists/sets/plug","set":true},{"id":"sc:stuinthestu/sets/2024-underground-rap","cat":"rage","artist":"StuInTheStu","title":"Underground rap 2024","url":"https://soundcloud.com/stuinthestu/sets/2024-underground-rap","set":true},{"id":"sc:wazmusic/close-eyes","cat":"rage","artist":"DVRST","title":"Close Eyes","url":"https://soundcloud.com/wazmusic/close-eyes","set":false},{"id":"sc:heliumj/sets/phonk","cat":"rage","artist":"HeliumJ","title":"Фонк · подборка","url":"https://soundcloud.com/heliumj/sets/phonk","set":true},{"id":"sc:greengo-860501419/sets/phonk-2021-2022-2023","cat":"rage","artist":"GreenGØ","title":"Фонк · подборка","url":"https://soundcloud.com/greengo-860501419/sets/phonk-2021-2022-2023","set":true},{"id":"sc:iperfecti/sets/phonk-1","cat":"rage","artist":"Levy da monsta","title":"Фонк · подборка","url":"https://soundcloud.com/iperfecti/sets/phonk-1","set":true},{"id":"sc:boulevard_depo/not-4-u-feat-pharaoh","cat":"ru","artist":"Boulevard Depo","title":"Not 4 U (feat. PHARAOH)","url":"https://soundcloud.com/boulevard_depo/not-4-u-feat-pharaoh","set":false},{"id":"sc:boulevard_depo/otritsala-feat-pharaoh-1","cat":"ru","artist":"Boulevard Depo","title":"Отрицала (feat. PHARAOH)","url":"https://soundcloud.com/boulevard_depo/otritsala-feat-pharaoh-1","set":false},{"id":"sc:boulevard_depo/no-war-feat-i61-pharaoh-tveth-1","cat":"ru","artist":"Boulevard Depo","title":"No War","url":"https://soundcloud.com/boulevard_depo/no-war-feat-i61-pharaoh-tveth-1","set":false},{"id":"sc:kizaru_hf/jefe-feat-big-baby-tape","cat":"ru","artist":"kizaru","title":"Jefe (feat. Big Baby Tape)","url":"https://soundcloud.com/kizaru_hf/jefe-feat-big-baby-tape","set":false},{"id":"sc:kizaru_hf/big-baby-tape-kizaru-dirty-bidness","cat":"ru","artist":"kizaru","title":"Dirty Bidness (с Big Baby Tape)","url":"https://soundcloud.com/kizaru_hf/big-baby-tape-kizaru-dirty-bidness","set":false},{"id":"sc:skryptonite36/chistyy-ost-psikh","cat":"ru","artist":"Скриптонит","title":"Чистый (OST «Псих»)","url":"https://soundcloud.com/skryptonite36/chistyy-ost-psikh","set":false},{"id":"sc:skryptonite36/zhit-kak-ya-zhivu","cat":"ru","artist":"Скриптонит","title":"Жить как я живу","url":"https://soundcloud.com/skryptonite36/zhit-kak-ya-zhivu","set":false},{"id":"sc:skryptonite36/ne-rasslablyaysya","cat":"ru","artist":"Скриптонит","title":"не расслабляйся","url":"https://soundcloud.com/skryptonite36/ne-rasslablyaysya","set":false},{"id":"sc:tylerthecreatorofficial/she-feat-frank-ocean","cat":"old","artist":"Tyler, The Creator","title":"She (feat. Frank Ocean)","url":"https://soundcloud.com/tylerthecreatorofficial/she-feat-frank-ocean","set":false},{"id":"sc:tylerthecreatorofficial/911-mr-lonely","cat":"old","artist":"Tyler, The Creator","title":"911 / Mr. Lonely","url":"https://soundcloud.com/tylerthecreatorofficial/911-mr-lonely","set":false},{"id":"sc:s0rrowmusic","cat":"artists","artist":"все треки артиста","title":"s0rrow","url":"https://soundcloud.com/s0rrowmusic","set":true,"kind":"artist"},{"id":"sc:d4vddd","cat":"artists","artist":"все треки артиста","title":"d4vd","url":"https://soundcloud.com/d4vddd","set":true,"kind":"artist"},{"id":"sc:salviapalth","cat":"artists","artist":"все треки артиста","title":"salvia palth","url":"https://soundcloud.com/salviapalth","set":true,"kind":"artist"},{"id":"sc:lil_peep","cat":"artists","artist":"все треки артиста","title":"Lil Peep","url":"https://soundcloud.com/lil_peep","set":true,"kind":"artist"},{"id":"sc:tv-girl","cat":"artists","artist":"все треки артиста","title":"TV Girl","url":"https://soundcloud.com/tv-girl","set":true,"kind":"artist"},{"id":"sc:thisisduster","cat":"artists","artist":"все треки артиста","title":"Duster","url":"https://soundcloud.com/thisisduster","set":true,"kind":"artist"},{"id":"sc:awerewatherealest","cat":"artists","artist":"все треки артиста","title":"awerewa","url":"https://soundcloud.com/awerewatherealest","set":true,"kind":"artist"},{"id":"sc:lprn","cat":"artists","artist":"все треки артиста","title":"lprn.chan!","url":"https://soundcloud.com/lprn","set":true,"kind":"artist"},{"id":"sc:2hollis","cat":"artists","artist":"все треки артиста","title":"2hollis","url":"https://soundcloud.com/2hollis","set":true,"kind":"artist"},{"id":"sc:nettspend","cat":"artists","artist":"все треки артиста","title":"Nettspend","url":"https://soundcloud.com/nettspend","set":true,"kind":"artist"},{"id":"sc:osamason","cat":"artists","artist":"все треки артиста","title":"OsamaSon","url":"https://soundcloud.com/osamason","set":true,"kind":"artist"},{"id":"sc:janeremover","cat":"artists","artist":"все треки артиста","title":"Jane Remover","url":"https://soundcloud.com/janeremover","set":true,"kind":"artist"},{"id":"sc:fakemink","cat":"artists","artist":"все треки артиста","title":"fakemink","url":"https://soundcloud.com/fakemink","set":true,"kind":"artist"},{"id":"sc:snowstrippers","cat":"artists","artist":"все треки артиста","title":"Snow Strippers","url":"https://soundcloud.com/snowstrippers","set":true,"kind":"artist"},{"id":"sc:crystal-castles","cat":"artists","artist":"все треки артиста","title":"Crystal Castles","url":"https://soundcloud.com/crystal-castles","set":true,"kind":"artist"},{"id":"sc:molchatdoma","cat":"artists","artist":"все треки артиста","title":"Молчат Дома","url":"https://soundcloud.com/molchatdoma","set":true,"kind":"artist"},{"id":"sc:mareux","cat":"artists","artist":"все треки артиста","title":"Mareux","url":"https://soundcloud.com/mareux","set":true,"kind":"artist"},{"id":"sc:sidewalksandskeletons","cat":"artists","artist":"все треки артиста","title":"Sidewalks and Skeletons","url":"https://soundcloud.com/sidewalksandskeletons","set":true,"kind":"artist"},{"id":"sc:yung-lean-doer","cat":"artists","artist":"все треки артиста","title":"Yung Lean","url":"https://soundcloud.com/yung-lean-doer","set":true,"kind":"artist"},{"id":"sc:g59","cat":"artists","artist":"все треки артиста","title":"$uicideboy$","url":"https://soundcloud.com/g59","set":true,"kind":"artist"},{"id":"sc:semataryy","cat":"artists","artist":"все треки артиста","title":"Sematary","url":"https://soundcloud.com/semataryy","set":true,"kind":"artist"},{"id":"sc:kordhell","cat":"artists","artist":"все треки артиста","title":"Kordhell","url":"https://soundcloud.com/kordhell","set":true,"kind":"artist"},{"id":"sc:him","cat":"artists","artist":"все треки артиста","title":"HIM","url":"https://soundcloud.com/him","set":true,"kind":"artist"},{"id":"sc:uiceheidd","cat":"artists","artist":"все треки артиста","title":"Juice WRLD","url":"https://soundcloud.com/uiceheidd","set":true,"kind":"artist"},{"id":"sc:cigarettesaftersex","cat":"artists","artist":"все треки артиста","title":"Cigarettes After Sex","url":"https://soundcloud.com/cigarettesaftersex","set":true,"kind":"artist"},{"id":"sc:beachhouse","cat":"artists","artist":"все треки артиста","title":"Beach House","url":"https://soundcloud.com/beachhouse","set":true,"kind":"artist"},{"id":"sc:radiohead","cat":"artists","artist":"все треки артиста","title":"Radiohead","url":"https://soundcloud.com/radiohead","set":true,"kind":"artist"},{"id":"sc:theweeknd","cat":"artists","artist":"все треки артиста","title":"The Weeknd","url":"https://soundcloud.com/theweeknd","set":true,"kind":"artist"},{"id":"sc:joy-division-3","cat":"artists","artist":"все треки артиста","title":"Joy Division","url":"https://soundcloud.com/joy-division-3","set":true,"kind":"artist"},{"id":"sc:100gecs","cat":"artists","artist":"все треки артиста","title":"100 gecs","url":"https://soundcloud.com/100gecs","set":true,"kind":"artist"},{"id":"sc:1glaive","cat":"artists","artist":"все треки артиста","title":"glaive","url":"https://soundcloud.com/1glaive","set":true,"kind":"artist"},{"id":"sc:ericdoa","cat":"artists","artist":"все треки артиста","title":"ericdoa","url":"https://soundcloud.com/ericdoa","set":true,"kind":"artist"},{"id":"sc:brakence","cat":"artists","artist":"все треки артиста","title":"brakence","url":"https://soundcloud.com/brakence","set":true,"kind":"artist"},{"id":"sc:ghostemane","cat":"artists","artist":"все треки артиста","title":"GHOSTEMANE","url":"https://soundcloud.com/ghostemane","set":true,"kind":"artist"},{"id":"sc:liluzivert","cat":"artists","artist":"все треки артиста","title":"Lil Uzi Vert","url":"https://soundcloud.com/liluzivert","set":true,"kind":"artist"},{"id":"sc:xavierwulf","cat":"artists","artist":"все треки артиста","title":"Xavier Wulf","url":"https://soundcloud.com/xavierwulf","set":true,"kind":"artist"},{"id":"sc:thaiboy-digital","cat":"artists","artist":"все треки артиста","title":"Thaiboy Digital","url":"https://soundcloud.com/thaiboy-digital","set":true,"kind":"artist"},{"id":"sc:gravityboys","cat":"artists","artist":"все треки артиста","title":"Thaiboy Digital","url":"https://soundcloud.com/gravityboys","set":true,"kind":"artist"},{"id":"sc:bladee-sc","cat":"artists","artist":"все треки артиста","title":"Bladee","url":"https://soundcloud.com/bladee-sc","set":true,"kind":"artist"},{"id":"sc:wazmusic","cat":"artists","artist":"все треки артиста","title":"DVRST","url":"https://soundcloud.com/wazmusic","set":true,"kind":"artist"},{"id":"sc:boulevard_depo","cat":"artists","artist":"все треки артиста","title":"Boulevard Depo","url":"https://soundcloud.com/boulevard_depo","set":true,"kind":"artist"},{"id":"sc:kizaru_hf","cat":"artists","artist":"все треки артиста","title":"kizaru","url":"https://soundcloud.com/kizaru_hf","set":true,"kind":"artist"},{"id":"sc:skryptonite36","cat":"artists","artist":"все треки артиста","title":"Скриптонит","url":"https://soundcloud.com/skryptonite36","set":true,"kind":"artist"},{"id":"sc:tylerthecreatorofficial","cat":"artists","artist":"все треки артиста","title":"Tyler, The Creator","url":"https://soundcloud.com/tylerthecreatorofficial","set":true,"kind":"artist"},{"id":"sc:juicewrldd","cat":"artists","artist":"все треки артиста","title":"Juice WRLD","url":"https://soundcloud.com/juicewrldd","set":true,"kind":"artist"},{"id":"sc:tracy1k","cat":"artists","artist":"все треки артиста","title":"lil tracy","url":"https://soundcloud.com/tracy1k","set":true,"kind":"artist"},{"id":"sc:skriptonite","cat":"artists","artist":"все треки артиста","title":"Скриптонит (группа)","url":"https://soundcloud.com/skriptonite","set":true,"kind":"artist"},{"id":"sc:monetochkamusic","cat":"artists","artist":"все треки артиста","title":"Монеточка","url":"https://soundcloud.com/monetochkamusic","set":true,"kind":"artist"},{"id":"sc:maqulatura","cat":"artists","artist":"все треки артиста","title":"макулатура","url":"https://soundcloud.com/maqulatura","set":true,"kind":"artist"},{"id":"sc:kishlakkk","cat":"artists","artist":"все треки артиста","title":"Кишлак","url":"https://soundcloud.com/kishlakkk","set":true,"kind":"artist"},{"id":"sc:h3ronwat3r","cat":"artists","artist":"все треки артиста","title":"Heronwater","url":"https://soundcloud.com/h3ronwat3r","set":true,"kind":"artist"},{"id":"sc:mac-demarco-official","cat":"artists","artist":"все треки артиста","title":"Mac DeMarco","url":"https://soundcloud.com/mac-demarco-official","set":true,"kind":"artist"},{"id":"sc:destroylonely","cat":"artists","artist":"все треки артиста","title":"Destroy Lonely","url":"https://soundcloud.com/destroylonely","set":true,"kind":"artist"},{"id":"sc:wifiskeleton-archive","cat":"artists","artist":"все треки артиста","title":"wifiskeleton","url":"https://soundcloud.com/wifiskeleton-archive","set":true,"kind":"artist"},{"id":"sc:juice-wrld-911968526","cat":"artists","artist":"все треки артиста","title":"Juice WRLD (2)","url":"https://soundcloud.com/juice-wrld-911968526","set":true,"kind":"artist"},{"id":"sc:thelabelsunday/sets/sad-rap-emo-feels","cat":"pl_sad","artist":"The Label Sunday","title":"Sad rap, emo feels","url":"https://soundcloud.com/thelabelsunday/sets/sad-rap-emo-feels","set":true},{"id":"sc:listen24seven/sets/lil-peep-lil-emotion","cat":"pl_sad","artist":"24seven","title":"Lil Peep, Lil Emotion","url":"https://soundcloud.com/listen24seven/sets/lil-peep-lil-emotion","set":true},{"id":"sc:josh-958441613/sets/sad-rap-songs-emotional-rap","cat":"pl_sad","artist":"Josh","title":"Sad rap songs","url":"https://soundcloud.com/josh-958441613/sets/sad-rap-songs-emotional-rap","set":true},{"id":"sc:slyvy-music/sets/sad-rap-songs-emotional-rap-1","cat":"pl_sad","artist":"Slyvy Music","title":"Sad rap songs 2","url":"https://soundcloud.com/slyvy-music/sets/sad-rap-songs-emotional-rap-1","set":true},{"id":"sc:naxshandy/sets/sad-emo-trap","cat":"pl_sad","artist":"Naxshandy","title":"Sad emo trap","url":"https://soundcloud.com/naxshandy/sets/sad-emo-trap","set":true},{"id":"sc:roberts-davila-bastidas/sets/sad-trap-emo-rap","cat":"pl_sad","artist":"Roberts Davila","title":"Sad trap, emo rap","url":"https://soundcloud.com/roberts-davila-bastidas/sets/sad-trap-emo-rap","set":true},{"id":"sc:user-248257565/sets/emo-sad-trap","cat":"pl_sad","artist":"Friday","title":"Emo, sad trap","url":"https://soundcloud.com/user-248257565/sets/emo-sad-trap","set":true},{"id":"sc:swole-sauce/sets/best-hyperpop-edm","cat":"pl_hyper","artist":"swole sauce","title":"Best hyperpop EDM","url":"https://soundcloud.com/swole-sauce/sets/best-hyperpop-edm","set":true},{"id":"sc:charlliito-yt/sets/the-best-hyperpop","cat":"pl_hyper","artist":"zeke","title":"The best hyperpop","url":"https://soundcloud.com/charlliito-yt/sets/the-best-hyperpop","set":true},{"id":"sc:redcc/sets/hyperpop","cat":"pl_hyper","artist":"rare songs","title":"Hyperpop","url":"https://soundcloud.com/redcc/sets/hyperpop","set":true},{"id":"sc:nathanielhall/sets/hyperpop","cat":"pl_hyper","artist":"Nate420","title":"Hyperpop","url":"https://soundcloud.com/nathanielhall/sets/hyperpop","set":true},{"id":"sc:whatsnextinmusic/sets/hyperpop","cat":"pl_hyper","artist":"What's Next","title":"Hyperpop","url":"https://soundcloud.com/whatsnextinmusic/sets/hyperpop","set":true},{"id":"sc:owxn-xl/sets/digicore-hyperpop-sigilkore","cat":"pl_hyper","artist":"owen","title":"Digicore, hyperpop, sigilkore","url":"https://soundcloud.com/owxn-xl/sets/digicore-hyperpop-sigilkore","set":true},{"id":"sc:rgndxzzk/sets/sigilkore","cat":"pl_hyper","artist":"RGNDXZZK","title":"Sigilkore","url":"https://soundcloud.com/rgndxzzk/sets/sigilkore","set":true},{"id":"sc:archie-92149108/sets/digicore","cat":"pl_hyper","artist":"Archie","title":"Digicore","url":"https://soundcloud.com/archie-92149108/sets/digicore","set":true},{"id":"sc:mathchainz/sets/sigilcore","cat":"pl_hyper","artist":"s","title":"Sigilcore","url":"https://soundcloud.com/mathchainz/sets/sigilcore","set":true},{"id":"sc:user-546499985/sets/sigilkore","cat":"pl_hyper","artist":"Jinn","title":"Sigilkore","url":"https://soundcloud.com/user-546499985/sets/sigilkore","set":true},{"id":"sc:965m/sets/jersey-club","cat":"pl_hyper","artist":"きゅ～ろくご","title":"Jersey club","url":"https://soundcloud.com/965m/sets/jersey-club","set":true},{"id":"sc:fudslvx/sets/no-8-cloud-rap-alternative-r-b","cat":"pl_cloud","artist":"whycantsleepwell","title":"No. 8: cloud rap, alternative R&B","url":"https://soundcloud.com/fudslvx/sets/no-8-cloud-rap-alternative-r-b","set":true},{"id":"sc:tyer-188/sets/sadboysdraingang","cat":"pl_cloud","artist":"tyer-188","title":"Sad Boys и Drain Gang","url":"https://soundcloud.com/tyer-188/sets/sadboysdraingang","set":true},{"id":"sc:lus_ection/sets/bladee","cat":"pl_cloud","artist":"Daves Gira 49","title":"Bladee","url":"https://soundcloud.com/lus_ection/sets/bladee","set":true},{"id":"sc:christian-a-xavier/sets/bladee","cat":"pl_cloud","artist":"Christian A. Xavier","title":"Bladee","url":"https://soundcloud.com/christian-a-xavier/sets/bladee","set":true},{"id":"sc:lleyqeres/sets/yung-lean","cat":"pl_cloud","artist":"Skinny White Pimp","title":"Yung Lean","url":"https://soundcloud.com/lleyqeres/sets/yung-lean","set":true},{"id":"sc:abbey-xx/sets/ecco2k-1","cat":"pl_cloud","artist":"abbey","title":"Ecco2k","url":"https://soundcloud.com/abbey-xx/sets/ecco2k-1","set":true},{"id":"sc:henry-rovelo/sets/post-punk","cat":"pl_dark","artist":"Henry Rovelo","title":"Post-punk","url":"https://soundcloud.com/henry-rovelo/sets/post-punk","set":true},{"id":"sc:gothru/sets/darkwave-ebm-goth-industrial","cat":"pl_dark","artist":"Cosmolvst","title":"Darkwave, EBM, goth","url":"https://soundcloud.com/gothru/sets/darkwave-ebm-goth-industrial","set":true},{"id":"sc:user94210595/sets/post-punk-darkwave","cat":"pl_dark","artist":"user94210595","title":"Post-punk, darkwave","url":"https://soundcloud.com/user94210595/sets/post-punk-darkwave","set":true},{"id":"sc:user-516524422/sets/only-post-punk-gothic-rock","cat":"pl_dark","artist":"extreme malignum","title":"Only post-punk, gothic rock","url":"https://soundcloud.com/user-516524422/sets/only-post-punk-gothic-rock","set":true},{"id":"sc:josue-miqueas/sets/molchat-doma","cat":"pl_dark","artist":"Jozu.e","title":"Molchat Doma","url":"https://soundcloud.com/josue-miqueas/sets/molchat-doma","set":true},{"id":"sc:fb6akttzd35g/sets/molchat-doma","cat":"pl_dark","artist":"Boobafina","title":"Molchat Doma 2","url":"https://soundcloud.com/fb6akttzd35g/sets/molchat-doma","set":true},{"id":"sc:user-726399366/sets/the-50-best-shoegaze-albums-4","cat":"pl_gaze","artist":"Brave.new.world","title":"50 best shoegaze albums","url":"https://soundcloud.com/user-726399366/sets/the-50-best-shoegaze-albums-4","set":true},{"id":"sc:indiemusicnation/sets/dream-pop-shoegaze-june-2026","cat":"pl_gaze","artist":"Indie Music Nation","title":"Dream pop, shoegaze 2026","url":"https://soundcloud.com/indiemusicnation/sets/dream-pop-shoegaze-june-2026","set":true},{"id":"sc:indiemusicnation/sets/dream-pop-shoegaze-may-2024","cat":"pl_gaze","artist":"Indie Music Nation","title":"Dream pop, shoegaze 2024","url":"https://soundcloud.com/indiemusicnation/sets/dream-pop-shoegaze-may-2024","set":true},{"id":"sc:indiemusicnation/sets/dream-pop-shoegaze-july-2024","cat":"pl_gaze","artist":"Indie Music Nation","title":"Dream pop, shoegaze, лето","url":"https://soundcloud.com/indiemusicnation/sets/dream-pop-shoegaze-july-2024","set":true},{"id":"sc:bryan-schmidt-382528976/sets/shoegaze","cat":"pl_gaze","artist":"Bryan Schmidt","title":"Shoegaze","url":"https://soundcloud.com/bryan-schmidt-382528976/sets/shoegaze","set":true},{"id":"sc:mkyasu/sets/phoebe_bridgers","cat":"pl_indie","artist":"mkyasu","title":"Phoebe Bridgers","url":"https://soundcloud.com/mkyasu/sets/phoebe_bridgers","set":true},{"id":"sc:user-318232179/sets/phoebe-bridgers","cat":"pl_indie","artist":"Maybe it's Joy","title":"Phoebe Bridgers","url":"https://soundcloud.com/user-318232179/sets/phoebe-bridgers","set":true},{"id":"sc:kim-yeja/sets/sad-love-songs-for-my","cat":"pl_indie","artist":"yejacat","title":"Sad love songs","url":"https://soundcloud.com/kim-yeja/sets/sad-love-songs-for-my","set":true},{"id":"sc:belle-62029604/sets/highschool-crashout","cat":"pl_indie","artist":"Belle","title":"Highschool crashout","url":"https://soundcloud.com/belle-62029604/sets/highschool-crashout","set":true},{"id":"sc:yyy102314/sets/phonk","cat":"pl_phonk","artist":"112","title":"Phonk","url":"https://soundcloud.com/yyy102314/sets/phonk","set":true},{"id":"sc:stuart-dingwall-942840345/sets/phonk-drifting-songs-2021","cat":"pl_phonk","artist":"Stuart Dingwall","title":"Phonk drifting 2021","url":"https://soundcloud.com/stuart-dingwall-942840345/sets/phonk-drifting-songs-2021","set":true},{"id":"sc:modellusz/sets/sigma-phonk-playlist","cat":"pl_phonk","artist":"LXSMDL","title":"Sigma phonk","url":"https://soundcloud.com/modellusz/sets/sigma-phonk-playlist","set":true},{"id":"sc:user-753495908/sets/phonk","cat":"pl_phonk","artist":"nina","title":"Phonk","url":"https://soundcloud.com/user-753495908/sets/phonk","set":true},{"id":"sc:jared-cato-295820889/sets/phonk","cat":"pl_phonk","artist":"Jared Cato","title":"Phonk","url":"https://soundcloud.com/jared-cato-295820889/sets/phonk","set":true},{"id":"sc:user-655521999/sets/phonk","cat":"pl_phonk","artist":"Aurora Flameheart","title":"Phonk","url":"https://soundcloud.com/user-655521999/sets/phonk","set":true},{"id":"sc:the-worldstar-sounds/sets/ken-carson-destroy-lonely","cat":"pl_rage","artist":"The Music Connect","title":"Ken Carson, Destroy Lonely","url":"https://soundcloud.com/the-worldstar-sounds/sets/ken-carson-destroy-lonely","set":true},{"id":"sc:yeeterson-peterson/sets/ken-x-lone","cat":"pl_rage","artist":"ethan","title":"Ken x Lone","url":"https://soundcloud.com/yeeterson-peterson/sets/ken-x-lone","set":true},{"id":"sc:user-102334748-354929410/sets/ken-carson-x-destroy-lonely","cat":"pl_rage","artist":"YT3_1k","title":"Ken Carson, Destroy Lonely","url":"https://soundcloud.com/user-102334748-354929410/sets/ken-carson-x-destroy-lonely","set":true},{"id":"sc:daniel-660033852/sets/sad-slowed-reverb-songs","cat":"pl_slow","artist":"Daniel","title":"Sad slowed + reverb","url":"https://soundcloud.com/daniel-660033852/sets/sad-slowed-reverb-songs","set":true},{"id":"sc:meagan-shauf/sets/sad-songs-slowed-and-reverb","cat":"pl_slow","artist":"megs","title":"Sad songs slowed and reverb","url":"https://soundcloud.com/meagan-shauf/sets/sad-songs-slowed-and-reverb","set":true},{"id":"sc:otfrl/sets/sad-slowed-reverb-songs","cat":"pl_slow","artist":"Cra$h","title":"Sad slowed + reverb","url":"https://soundcloud.com/otfrl/sets/sad-slowed-reverb-songs","set":true},{"id":"sc:user-950587302/sets/sad-slowed-reverb","cat":"pl_slow","artist":"dulce","title":"Sad slowed reverb","url":"https://soundcloud.com/user-950587302/sets/sad-slowed-reverb","set":true},{"id":"sc:worenwebbe/sets/night-sad-songs-for-sleeping","cat":"pl_slow","artist":"Woren Webbe","title":"Night sad songs for sleeping","url":"https://soundcloud.com/worenwebbe/sets/night-sad-songs-for-sleeping","set":true},{"id":"sc:jan-555658048/sets/sad-slowed-and-reverb","cat":"pl_slow","artist":"jan","title":"Sad slowed and reverb","url":"https://soundcloud.com/jan-555658048/sets/sad-slowed-and-reverb","set":true},{"id":"sc:user-878947943-67869338/sets/deep-feelings-sad-slowed","cat":"pl_slow","artist":"sedling","title":"Deep feelings, sad slowed","url":"https://soundcloud.com/user-878947943-67869338/sets/deep-feelings-sad-slowed","set":true},{"id":"sc:delcisnegranda/sets/sad-slowed-reverbed-tiktok","cat":"pl_slow","artist":"Delcisnegranda","title":"Sad slowed reverbed TikTok","url":"https://soundcloud.com/delcisnegranda/sets/sad-slowed-reverbed-tiktok","set":true},{"id":"sc:emdahlquist/sets/2000s-emo-pop-punk-1","cat":"pl_emo","artist":"emdahlquist","title":"2000s emo, pop punk","url":"https://soundcloud.com/emdahlquist/sets/2000s-emo-pop-punk-1","set":true},{"id":"sc:user-463293726/sets/paramore-my-chemical-romance","cat":"pl_emo","artist":"chezzwizmillie","title":"Paramore, My Chemical Romance","url":"https://soundcloud.com/user-463293726/sets/paramore-my-chemical-romance","set":true},{"id":"sc:roro-312636764/sets/2000s-emo-nostalgia-2","cat":"pl_emo","artist":"Roro","title":"2000s emo nostalgia","url":"https://soundcloud.com/roro-312636764/sets/2000s-emo-nostalgia-2","set":true},{"id":"sc:ava-olivia-51010203/sets/emo-1","cat":"pl_emo","artist":"PoDiUm","title":"Emo","url":"https://soundcloud.com/ava-olivia-51010203/sets/emo-1","set":true},{"id":"sc:stvwofficial/sets/punk-rave-emo-pop-punk-x-edm-3","cat":"pl_emo","artist":"STVW","title":"Punk rave, emo pop punk x EDM","url":"https://soundcloud.com/stvwofficial/sets/punk-rave-emo-pop-punk-x-edm-3","set":true},{"id":"sc:elis-691198619/sets/ru-rep","cat":"pl_ru","artist":"Eli","title":"Русский рэп","url":"https://soundcloud.com/elis-691198619/sets/ru-rep","set":true},{"id":"sc:user-950907119/sets/grustnye-pesni-russkij","cat":"pl_ru","artist":"zizizaop","title":"Грустные песни, русский","url":"https://soundcloud.com/user-950907119/sets/grustnye-pesni-russkij","set":true},{"id":"sc:user-519264776/sets/grustnaya-muzyka-sad-russian","cat":"pl_ru","artist":"User 519264776","title":"Грустная музыка, sad russian","url":"https://soundcloud.com/user-519264776/sets/grustnaya-muzyka-sad-russian","set":true},{"id":"sc:woou1pwx3abv/sets/grustnyj-plejlist","cat":"pl_ru","artist":"hoshino","title":"Грустный плейлист","url":"https://soundcloud.com/woou1pwx3abv/sets/grustnyj-plejlist","set":true},{"id":"sc:rusyarapscene/sets/stedd-grustno-s-sakharom","cat":"pl_ru","artist":"Русская Рэп-Сцена","title":"Стэдди: грустно с сахаром","url":"https://soundcloud.com/rusyarapscene/sets/stedd-grustno-s-sakharom","set":true},{"id":"sc:warsongs-yopt-war-songs/sets/russian-rap-2024","cat":"pl_ru","artist":"Бронебойный Рэп","title":"Русский рэп 2024","url":"https://soundcloud.com/warsongs-yopt-war-songs/sets/russian-rap-2024","set":true},{"id":"sc:llycoris13/sets/ru-soundcloud-3","cat":"pl_ru","artist":"llycoris13","title":"RU SoundCloud 3","url":"https://soundcloud.com/llycoris13/sets/ru-soundcloud-3","set":true},{"id":"sc:ckallvador/sets/tima-belorusskix","cat":"pl_ru","artist":"Ckallvador","title":"Тима Белорусских","url":"https://soundcloud.com/ckallvador/sets/tima-belorusskix","set":true},{"id":"sc:latexfauna/sets/latexfauna-ajahuaska","cat":"pl_ua","artist":"LATEXFAUNA","title":"LATEXFAUNA: аяуаска","url":"https://soundcloud.com/latexfauna/sets/latexfauna-ajahuaska","set":true},{"id":"sc:svyatoslav-konoba/sets/latexfauna","cat":"pl_ua","artist":"Svyatoslav Konoba","title":"LATEXFAUNA","url":"https://soundcloud.com/svyatoslav-konoba/sets/latexfauna","set":true},{"id":"sc:oleksandr-master/sets/alyona-alyona","cat":"pl_ua","artist":"Oleksandr Master","title":"Alyona Alyona","url":"https://soundcloud.com/oleksandr-master/sets/alyona-alyona","set":true},{"id":"sc:slowdive-official/here-she-comes-1","cat":"sad","artist":"Slowdive","title":"Here She Comes","url":"https://soundcloud.com/slowdive-official/here-she-comes-1","set":false},{"id":"sc:molchatdoma/csbgspyw1wge","cat":"sad","artist":"Molchat Doma","title":"Волны","url":"https://soundcloud.com/molchatdoma/csbgspyw1wge","set":false},{"id":"sc:charlixcx/so-i-featuring-a-g-cook","cat":"hyper","artist":"Charli XCX","title":"So I (feat. A. G. Cook)","url":"https://soundcloud.com/charlixcx/so-i-featuring-a-g-cook","set":false},{"id":"sc:charlixcx/femmebot-feat-dorian-electra","cat":"hyper","artist":"Charli XCX","title":"Femmebot (feat. Dorian Electra)","url":"https://soundcloud.com/charlixcx/femmebot-feat-dorian-electra","set":false},{"id":"sc:playboicarti/location","cat":"rage","artist":"Playboi Carti","title":"Location","url":"https://soundcloud.com/playboicarti/location","set":false},{"id":"sc:playboicarti/control","cat":"rage","artist":"Playboi Carti","title":"Control","url":"https://soundcloud.com/playboicarti/control","set":false},{"id":"sc:kencarson/murder_musik_ft_destroy_lonely","cat":"rage","artist":"Ken Carson","title":"Murda Musik (feat. Destroy Lonely)","url":"https://soundcloud.com/kencarson/murder_musik_ft_destroy_lonely","set":false},{"id":"sc:trippie-hippie-2/trippie-redd-miss-the-rage-ft-playboi-carti","cat":"rage","artist":"Trippie Redd","title":"Miss The Rage (feat. Playboi Carti)","url":"https://soundcloud.com/trippie-hippie-2/trippie-redd-miss-the-rage-ft-playboi-carti","set":false},{"id":"sc:semataryy/05-sematary-hallowed-be-my","cat":"rage","artist":"Sematary","title":"Hallowed Be My Wrist","url":"https://soundcloud.com/semataryy/05-sematary-hallowed-be-my","set":false},{"id":"sc:thaiboy-digital/legendary-member-feat-bladee","cat":"rage","artist":"Thaiboy Digital","title":"Legendary Member (feat. Bladee, Ecco2K, Yung Lean)","url":"https://soundcloud.com/thaiboy-digital/legendary-member-feat-bladee","set":false},{"id":"sc:ukr-mus/skofka-mir-na-zeml","cat":"ru","artist":"Skofka","title":"Мир на землі","url":"https://soundcloud.com/ukr-mus/skofka-mir-na-zeml","set":false},{"id":"sc:ukr-mus/skofka-pogan-susdi","cat":"ru","artist":"Skofka","title":"Погані сусіди","url":"https://soundcloud.com/ukr-mus/skofka-pogan-susdi","set":false},{"id":"sc:my-chemical-romance/im-not-okay-i-promise-2","cat":"old","artist":"My Chemical Romance","title":"I'm Not Okay (I Promise)","url":"https://soundcloud.com/my-chemical-romance/im-not-okay-i-promise-2","set":false},{"id":"sc:phoebebridgers","cat":"artists","artist":"все треки артиста","title":"Phoebe Bridgers","url":"https://soundcloud.com/phoebebridgers","set":true,"kind":"artist"},{"id":"sc:mitskiofficial","cat":"artists","artist":"все треки артиста","title":"Mitski","url":"https://soundcloud.com/mitskiofficial","set":true,"kind":"artist"},{"id":"sc:latexfauna","cat":"artists","artist":"все треки артиста","title":"LATEXFAUNA","url":"https://soundcloud.com/latexfauna","set":true,"kind":"artist"},{"id":"sc:skofkaua","cat":"artists","artist":"все треки артиста","title":"SKOFKA","url":"https://soundcloud.com/skofkaua","set":true,"kind":"artist"},{"id":"sc:timabelorusskih","cat":"artists","artist":"все треки артиста","title":"Тима Белорусских","url":"https://soundcloud.com/timabelorusskih","set":true,"kind":"artist"},{"id":"sc:4ngelkai","cat":"artists","artist":"все треки артиста","title":"kai angel","url":"https://soundcloud.com/4ngelkai","set":true,"kind":"artist"},{"id":"sc:9mice9","cat":"artists","artist":"все треки артиста","title":"Kai Angel & 9mice","url":"https://soundcloud.com/9mice9","set":true,"kind":"artist"},{"id":"sc:charlixcx","cat":"artists","artist":"все треки артиста","title":"Charli XCX","url":"https://soundcloud.com/charlixcx","set":true,"kind":"artist"},{"id":"sc:agcook","cat":"artists","artist":"все треки артиста","title":"A. G. Cook","url":"https://soundcloud.com/agcook","set":true,"kind":"artist"},{"id":"sc:boy-harsher","cat":"artists","artist":"все треки артиста","title":"Boy Harsher","url":"https://soundcloud.com/boy-harsher","set":true,"kind":"artist"},{"id":"sc:cocteau-twins","cat":"artists","artist":"все треки артиста","title":"Cocteau Twins","url":"https://soundcloud.com/cocteau-twins","set":true,"kind":"artist"},{"id":"sc:bauhaus-official","cat":"artists","artist":"все треки артиста","title":"Bauhaus","url":"https://soundcloud.com/bauhaus-official","set":true,"kind":"artist"},{"id":"sc:slowdive-official","cat":"artists","artist":"все треки артиста","title":"Slowdive","url":"https://soundcloud.com/slowdive-official","set":true,"kind":"artist"},{"id":"sc:my-chemical-romance","cat":"artists","artist":"все треки артиста","title":"My Chemical Romance","url":"https://soundcloud.com/my-chemical-romance","set":true,"kind":"artist"},{"id":"sc:sewerslvt","cat":"artists","artist":"все треки артиста","title":"Sewerslvt","url":"https://soundcloud.com/sewerslvt","set":true,"kind":"artist"},{"id":"sc:playboicarti","cat":"artists","artist":"все треки артиста","title":"Playboi Carti","url":"https://soundcloud.com/playboicarti","set":true,"kind":"artist"},{"id":"sc:trippie-hippie-2","cat":"artists","artist":"все треки артиста","title":"Trippie Redd","url":"https://soundcloud.com/trippie-hippie-2","set":true,"kind":"artist"},{"id":"sc:madk1d-sc","cat":"fav","artist":"все треки","title":"madk1d · madk1d-sc","url":"https://soundcloud.com/madk1d-sc","set":true,"kind":"artist"},{"id":"sc:madk1d9","cat":"fav","artist":"все треки","title":"madk1d · madk1d9","url":"https://soundcloud.com/madk1d9","set":true,"kind":"artist"},{"id":"sc:madki1d","cat":"fav","artist":"все треки","title":"madk1d · madki1d","url":"https://soundcloud.com/madki1d","set":true,"kind":"artist"},{"id":"sc:madkd","cat":"fav","artist":"все треки","title":"madk1d · madkd","url":"https://soundcloud.com/madkd","set":true,"kind":"artist"},{"id":"sc:madk1d-sc/zapravka","cat":"fav","artist":"madk1d","title":"заправка","url":"https://soundcloud.com/madk1d-sc/zapravka","set":false},{"id":"sc:madk1d9/always","cat":"fav","artist":"madk1d","title":"Always","url":"https://soundcloud.com/madk1d9/always","set":false},{"id":"sc:madk1d9/tak-po","cat":"fav","artist":"madk1d","title":"так похуй","url":"https://soundcloud.com/madk1d9/tak-po","set":false},{"id":"sc:madk1d9/f15d440a-0a38-47f9-be7f-bb78c746ef88","cat":"fav","artist":"madk1d","title":"супермаркет","url":"https://soundcloud.com/madk1d9/f15d440a-0a38-47f9-be7f-bb78c746ef88","set":false},{"id":"sc:pavel-derko/sets/madk1d-all-tracks","cat":"fav","artist":"bantik","title":"madk1d — all tracks","url":"https://soundcloud.com/pavel-derko/sets/madk1d-all-tracks","set":true},{"id":"sc:bogdan-rusakov-922586089/sets/madk1d","cat":"fav","artist":"Богдан Русаков","title":"madk1d","url":"https://soundcloud.com/bogdan-rusakov-922586089/sets/madk1d","set":true},{"id":"sc:dabbackwood","cat":"fav","artist":"все треки","title":"dabbackwood · dabbackwood","url":"https://soundcloud.com/dabbackwood","set":true,"kind":"artist"},{"id":"sc:dabbackwood-music","cat":"fav","artist":"все треки","title":"dabbackwood · dabbackwood-music","url":"https://soundcloud.com/dabbackwood-music","set":true,"kind":"artist"},{"id":"sc:dabbackwoods","cat":"fav","artist":"все треки","title":"dabbackwood · dabbackwoods","url":"https://soundcloud.com/dabbackwoods","set":true,"kind":"artist"},{"id":"sc:dabbackwood-101743771","cat":"fav","artist":"все треки","title":"dabbackwood · dabbackwood-101743771","url":"https://soundcloud.com/dabbackwood-101743771","set":true,"kind":"artist"},{"id":"sc:dabbackwood/speed","cat":"fav","artist":"dabbackwood","title":"speed","url":"https://soundcloud.com/dabbackwood/speed","set":false},{"id":"sc:dabbackwoods/shadow-walk","cat":"fav","artist":"dabbackwood","title":"Shadow Walk","url":"https://soundcloud.com/dabbackwoods/shadow-walk","set":false},{"id":"sc:dabbackwood/sets/bxckwooddreams","cat":"fav","artist":"dabbackwood","title":"bxckwooddreams","url":"https://soundcloud.com/dabbackwood/sets/bxckwooddreams","set":true},{"id":"sc:werte001/sets/dabbackwood-1","cat":"fav","artist":"werte","title":"dabbackwood","url":"https://soundcloud.com/werte001/sets/dabbackwood-1","set":true},{"id":"sc:daitetank","cat":"fav","artist":"все треки","title":"Дайте танк (!) · daitetank","url":"https://soundcloud.com/daitetank","set":true,"kind":"artist"},{"id":"sc:daite-tank","cat":"fav","artist":"все треки","title":"Дайте танк (!) · daite-tank","url":"https://soundcloud.com/daite-tank","set":true,"kind":"artist"},{"id":"sc:daitietank","cat":"fav","artist":"все треки","title":"Дайте танк (!) · daitietank","url":"https://soundcloud.com/daitietank","set":true,"kind":"artist"},{"id":"sc:daitetank/efir","cat":"fav","artist":"Дайте танк (!)","title":"Эфир","url":"https://soundcloud.com/daitetank/efir","set":false},{"id":"sc:daitetank/malenkii","cat":"fav","artist":"Дайте танк (!)","title":"Маленький","url":"https://soundcloud.com/daitetank/malenkii","set":false},{"id":"sc:daite-tank/zqknikof06il","cat":"fav","artist":"Дайте танк (!)","title":"Дерево","url":"https://soundcloud.com/daite-tank/zqknikof06il","set":false},{"id":"sc:daite-tank/x3jairmlf8nf","cat":"fav","artist":"Дайте танк (!)","title":"Обиды","url":"https://soundcloud.com/daite-tank/x3jairmlf8nf","set":false},{"id":"sc:daite-tank/fckosyfyelg1","cat":"fav","artist":"Дайте танк (!)","title":"Автор","url":"https://soundcloud.com/daite-tank/fckosyfyelg1","set":false},{"id":"sc:daite-tank/wulujkmw5g25","cat":"fav","artist":"Дайте танк (!)","title":"Чума","url":"https://soundcloud.com/daite-tank/wulujkmw5g25","set":false},{"id":"sc:daitietank/put","cat":"fav","artist":"Дайте танк (!)","title":"Путь","url":"https://soundcloud.com/daitietank/put","set":false},{"id":"sc:daitietank/pesnya","cat":"fav","artist":"Дайте танк (!)","title":"Песня","url":"https://soundcloud.com/daitietank/pesnya","set":false},{"id":"sc:daitietank/cybjtz5fxzcp","cat":"fav","artist":"Дайте танк (!)","title":"Мы","url":"https://soundcloud.com/daitietank/cybjtz5fxzcp","set":false},{"id":"sc:aqqwavsuqavg/sets/dajte-tank-vse-pesni","cat":"fav","artist":"грач","title":"Дайте танк — все песни","url":"https://soundcloud.com/aqqwavsuqavg/sets/dajte-tank-vse-pesni","set":true},{"id":"sc:nikolosm8/sets/dajte-tank-vse-pesni","cat":"fav","artist":"nukolos255","title":"Дайте танк — все песни (2)","url":"https://soundcloud.com/nikolosm8/sets/dajte-tank-vse-pesni","set":true},{"id":"sc:user-563955179/sets/dajte-tank","cat":"fav","artist":"pottoya","title":"Дайте танк","url":"https://soundcloud.com/user-563955179/sets/dajte-tank","set":true},{"id":"sc:cv4zqnhyvjdi/sets/dajte-tank","cat":"fav","artist":"💋","title":"Дайте танк","url":"https://soundcloud.com/cv4zqnhyvjdi/sets/dajte-tank","set":true},{"id":"sc:daitetank/sets/sm-ris-1","cat":"fav","artist":"Дайте танк (!)","title":"Смерть","url":"https://soundcloud.com/daitetank/sets/sm-ris-1","set":true},{"id":"sc:sorr0wmusic","cat":"fav","artist":"все треки","title":"Sorr0w · sorr0wmusic","url":"https://soundcloud.com/sorr0wmusic","set":true,"kind":"artist"},{"id":"sc:sorrowtheforgotten","cat":"fav","artist":"все треки","title":"Sorr0w · sorrowtheforgotten","url":"https://soundcloud.com/sorrowtheforgotten","set":true,"kind":"artist"},{"id":"sc:sorr0wmusic/sorrow-hill","cat":"fav","artist":"Sorr0w","title":"SORROW HILL","url":"https://soundcloud.com/sorr0wmusic/sorrow-hill","set":false},{"id":"sc:menthol100s","cat":"fav","artist":"все треки","title":"wifiskeleton · menthol100s","url":"https://soundcloud.com/menthol100s","set":true,"kind":"artist"},{"id":"sc:wiflskeleton","cat":"fav","artist":"все треки","title":"wifiskeleton · wiflskeleton","url":"https://soundcloud.com/wiflskeleton","set":true,"kind":"artist"},{"id":"sc:skeletonsss","cat":"fav","artist":"все треки","title":"wifiskeleton · skeletonsss","url":"https://soundcloud.com/skeletonsss","set":true,"kind":"artist"},{"id":"sc:gabriel-worthey/sets/wifiskeleton","cat":"fav","artist":"Gabreəl","title":"wifiskeleton","url":"https://soundcloud.com/gabriel-worthey/sets/wifiskeleton","set":true},{"id":"sc:alexg232","cat":"fav","artist":"все треки","title":"Alex G · alexg232","url":"https://soundcloud.com/alexg232","set":true,"kind":"artist"},{"id":"sc:alexgunreleasedsongs","cat":"fav","artist":"все треки","title":"Alex G · alexgunreleasedsongs","url":"https://soundcloud.com/alexgunreleasedsongs","set":true,"kind":"artist"},{"id":"sc:alexg232/sandy","cat":"fav","artist":"Alex G","title":"Sandy","url":"https://soundcloud.com/alexg232/sandy","set":false},{"id":"sc:alexg232/rocket","cat":"fav","artist":"Alex G","title":"Rocket","url":"https://soundcloud.com/alexg232/rocket","set":false},{"id":"sc:alexg232/face-dream","cat":"fav","artist":"Alex G","title":"Face Dream","url":"https://soundcloud.com/alexg232/face-dream","set":false},{"id":"sc:alexgunreleasedsongs/not-anywhere","cat":"fav","artist":"Alex G","title":"Not Anywhere (unreleased)","url":"https://soundcloud.com/alexgunreleasedsongs/not-anywhere","set":false},{"id":"sc:alexg232/sets/house-of-sugar","cat":"fav","artist":"Alex G","title":"House of Sugar","url":"https://soundcloud.com/alexg232/sets/house-of-sugar","set":true},{"id":"sc:alexg232/sets/rocket-15","cat":"fav","artist":"Alex G","title":"Rocket","url":"https://soundcloud.com/alexg232/sets/rocket-15","set":true}];
+const CATS = {fav:'Твои авторы: madk1d, dabbackwood, Дайте танк, Sorr0w, wifiskeleton, Alex G', sad:'Грусть', loser:'Losercore', new:'Андеграунд', hyper:'Хайпер и диджикор', rage:'Рэйдж, плаг, фонк', ru:'Русская сцена', old:'Старое, но форсят', pl_sad:'Плейлисты: грусть и эмо', pl_slow:'Плейлисты: слоуд и реверб', pl_hyper:'Плейлисты: хайпер и сигилкор', pl_cloud:'Плейлисты: клауд-рэп', pl_rage:'Плейлисты: рэйдж', pl_phonk:'Плейлисты: фонк', pl_dark:'Плейлисты: даркwave и постпанк', pl_gaze:'Плейлисты: шугейз', pl_indie:'Плейлисты: инди', pl_emo:'Плейлисты: эмо 2000-х', pl_ru:'Плейлисты: русская сцена', pl_ua:'Плейлисты: украинская сцена', artists:'Артисты целиком', mine:'Добавлено тобой', demo:'Без интернета'};
+
+/* ---------- хранилище (ключи прежние, чтобы не потерять данные первой версии) ---------- */
+let S = {likes:{}, comments:{}, playlists:[], plays:{}, volume:80, links:[], friends:[], saved:{}, profile:null};
+try { Object.assign(S, JSON.parse(localStorage.getItem('echolot') || '{}')); } catch (e) {}
+if (!S.profile || typeof S.profile.id !== 'string') S.profile = {id:[...crypto.getRandomValues(new Uint8Array(6))].map(b => (b % 36).toString(36)).join(''), name:''};
+if (!Array.isArray(S.friends)) S.friends = [];
+if (!S.saved || typeof S.saved !== 'object') S.saved = {};
+const save = () => { try { localStorage.setItem('echolot', JSON.stringify(S)); } catch (e) {} };
+let dbPromise;
+function openDB() {
+  return dbPromise ||= new Promise((res, rej) => {
+    const r = indexedDB.open('echolot', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('tracks', {keyPath:'id'});
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function idb(mode, op) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('tracks', mode), req = op(tx.objectStore('tracks'));
+    tx.oncomplete = () => res(req.result);
+    tx.onerror = tx.onabort = () => rej(tx.error);
+  });
+}
+
+/* ---------- демо-треки: синтез в браузере ---------- */
+function rng(seed) {
+  return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const hash = s => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261) >>> 0;
+
+function synth({seed, bpm, root, prog, drums, lead, bars}) {
+  const SR = 22050, beat = 60 / bpm, bar = beat * 4, r = rng(seed);
+  const out = new Float32Array(Math.ceil((bars * bar + 1.5) * SR));
+  const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+  function add(start, len, fn) {
+    const a = Math.floor(start * SR), n = Math.floor(len * SR);
+    for (let i = 0; i < n && a + i < out.length; i++) out[a + i] += fn(i / SR, len);
+  }
+  const tone = (t0, len, note, vol, decay, bright) => { const w = 2 * Math.PI * hz(note);
+    add(t0, len, (t, l) => vol * Math.min(1, t * 90, (l - t) * 30) * Math.exp(-t * decay) *
+      (Math.sin(w * t) + bright * Math.sin(2 * w * t) + bright * .5 * Math.sin(3.01 * w * t))); };
+  const kick = t0 => add(t0, .28, t => .75 * Math.sin(2 * Math.PI * (48 * t + 3.2 * (1 - Math.exp(-t * 32)))) * Math.exp(-t * 13));
+  const noise = (t0, len, vol, decay, hp) => { let last = 0;
+    add(t0, len, t => { const x = r() * 2 - 1, y = hp ? x - last : (x + last) * .5; last = x; return vol * y * Math.exp(-t * decay); }); };
+  const scale = [0, 3, 5, 7, 10, 12, 15];
+  for (let b = 0; b < bars; b++) {
+    const t0 = b * bar, chord = prog[b % prog.length], base = root + chord[0];
+    const full = b >= 4 && b < bars - 3 && !(b >= bars / 2 && b < bars / 2 + 2);
+    chord.slice(1).forEach(iv => tone(t0, bar, base + iv + 12, .07, .35, .15));
+    if (b >= 2) for (let k = 0; k < 8; k++) if (full || k % 4 === 0)
+      tone(t0 + k * beat / 2, beat * .48, base - 12 + (k === 6 ? 7 : 0), full ? .2 : .12, 4, .35);
+    if (full) for (let k = 0; k < 16; k++) {
+      const t = t0 + k * beat / 4;
+      if (drums === 'four') { if (k % 4 === 0) kick(t); if (k % 4 === 2) noise(t, .1, .13, 45, true); if (k === 4 || k === 12) noise(t, .18, .25, 22); }
+      else if (drums === 'break') { if (k === 0 || k === 7 || k === 10) kick(t); if (k === 4 || k === 12) noise(t, .2, .35, 20); if (k % 2 === 0) noise(t, .05, .09, 80, true); }
+      else { if (k === 0 || k === 10) kick(t); if (k === 8) noise(t, .25, .25, 14); if (k % 4 === 2) noise(t, .06, .07, 60, true); }
+    }
+    if (b >= 6 && b < bars - 1) for (let k = 0; k < 8; k++) if (r() < lead)
+      tone(t0 + k * beat / 2, beat * .9, root + 24 + scale[Math.floor(r() * scale.length)], .1, 5, .25);
+  }
+  let max = 0; for (const v of out) max = Math.max(max, Math.abs(v));
+  for (let i = 0; i < out.length; i++) out[i] *= .9 / max;
+  return {samples: out, rate: SR};
+}
+
+function wav({samples, rate}) {
+  const v = new DataView(new ArrayBuffer(44 + samples.length * 2));
+  const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); str(8, 'WAVEfmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, 'data'); v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 32767, true);
+  return new Blob([v], {type:'audio/wav'});
+}
+
+function peaksOf(data) {
+  const step = Math.max(1, Math.floor(data.length / BARS)), p = [];
+  for (let i = 0; i < BARS; i++) {
+    let sum = 0, n = 0;
+    for (let j = i * step; j < (i + 1) * step && j < data.length; j += 4) { sum += data[j] * data[j]; n++; }
+    p.push(Math.sqrt(sum / (n || 1)));
+  }
+  const max = Math.max(...p) || 1;
+  return p.map(x => Math.round(Math.max(.05, x / max) * 100) / 100);
+}
+
+const MIN = [0,0,3,7], m = (o, kind) => [o, ...(kind === 'M' ? [0,4,7] : MIN.slice(1))];
+const DEMOS = [
+  {id:'d1', title:'Ночной маршрут', genre:'Хаус', bpm:120, root:45, prog:[m(0), m(-4,'M'), m(3,'M'), m(-2,'M')], drums:'four', lead:.3, bars:24},
+  {id:'d2', title:'Туман над причалом', genre:'Лоу-фай', bpm:78, root:50, prog:[m(0), m(5), m(-2,'M'), m(3,'M')], drums:'slow', lead:.22, bars:16},
+  {id:'d3', title:'Сигнал с глубины', genre:'Брейкбит', bpm:134, root:43, prog:[m(0), m(0), m(-4,'M'), m(-5)], drums:'break', lead:.4, bars:28},
+  {id:'d4', title:'Окна напротив', genre:'Эмбиент', bpm:66, root:48, prog:[m(0), m(-4,'M'), m(-7), m(-5)], drums:'none-soft', lead:.15, bars:14},
+  {id:'d5', title:'Последний трамвай', genre:'Лоу-фай', bpm:86, root:47, prog:[m(0), m(-4,'M'), m(-2,'M'), m(-5)], drums:'slow', lead:.35, bars:18}
+];
+
+
+
+/* ---------- треки ---------- */
+let files = [];
+const demos = DEMOS.map(d => ({...d, cat:'demo', artist:'Демо-синтезатор', synth:true, duration:d.bars * 240 / d.bpm + 1.5}));
+const all = () => [...CATALOG, ...S.links, ...files, ...demos];
+const extMap = new Map();
+const rebuildExt = () => { extMap.clear(); S.friends.forEach(f => [...f.likes, ...f.playlists.flatMap(p => p.tracks)].forEach(t => extMap.has(t.id) || extMap.set(t.id, t))); };
+rebuildExt();
+const byId = id => all().find(t => t.id === id) || S.saved[id] || extMap.get(id);
+const isBase = id => all().some(t => t.id === id);
+// Трек от друга сохраняем у себя, чтобы он не пропал, если друга уберут.
+function keep(t) { if (t && t.id.startsWith('sc:') && !isBase(t.id)) { S.saved[t.id] = {id:t.id, url:t.url, title:t.title, artist:t.artist, set:t.set, kind:t.kind, cat:'friend'}; save(); } }
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) { if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v); }
+  e.append(...kids.filter(k => k != null));
+  return e;
+}
+
+/* ---------- обложки: чёрно-белая генеративная графика ---------- */
+const artCache = new Map();
+function art(t) {
+  if (t.cover) return t.cover;
+  if (artCache.has(t.id)) return artCache.get(t.id);
+  const c = el('canvas', {width:360, height:360}), g = c.getContext('2d'), r = rng(hash(t.id));
+  g.fillStyle = '#050505'; g.fillRect(0, 0, 360, 360); g.strokeStyle = g.fillStyle = '#eee';
+  const kind = hash(t.artist + t.title) % 4, a = r() * 6, b = 1 + r() * 3;
+  if (kind === 0) { // потоки
+    g.lineWidth = .7; g.globalAlpha = .55;
+    for (let i = 0; i < 420; i++) { let x = r() * 360, y = r() * 360; g.beginPath(); g.moveTo(x, y);
+      for (let k = 0; k < 36; k++) { const q = Math.sin(x / 60 * b / 2 + a) + Math.cos(y / 48 + a * 2); x += Math.cos(q * 2) * 3; y += Math.sin(q * 2) * 3; g.lineTo(x, y); } g.stroke(); }
+  } else if (kind === 1) { // топография
+    g.lineWidth = 1.1; const cx = 90 + r() * 180, cy = 90 + r() * 180;
+    for (let i = 1; i < 34; i++) { g.globalAlpha = 1 - i / 42; g.beginPath();
+      for (let k = 0; k <= 120; k++) { const q = k / 120 * Math.PI * 2, R = i * 9 * (1 + .22 * Math.sin(q * 3 + a + i * .17) + .1 * Math.sin(q * 7 - i * .3 * b)); g.lineTo(cx + Math.cos(q) * R, cy + Math.sin(q) * R); } g.stroke(); }
+  } else if (kind === 2) { // растр
+    const cx = r() * 360, cy = r() * 360;
+    for (let y = 6; y < 360; y += 11) for (let x = 6; x < 360; x += 11) { const d = Math.hypot(x - cx, y - cy), v = Math.abs(Math.sin(d / (18 + b * 9) + Math.sin(x / 50 + a))) * (1 - d / 620);
+      g.beginPath(); g.arc(x, y, Math.max(0, v * 6.2), 0, 7); g.fill(); }
+  } else { // горизонты
+    for (let i = 0; i < 30; i++) { const base = 40 + i * 11, mid = 100 + r() * 160; g.beginPath(); g.moveTo(0, base);
+      for (let x = 0; x <= 360; x += 4) g.lineTo(x, base - Math.exp(-(((x - mid) / 55) ** 2)) * (r() * 46) - r() * 3);
+      g.lineTo(360, 380); g.lineTo(0, 380); g.fillStyle = '#050505'; g.fill(); g.lineWidth = 1; g.stroke(); }
+  }
+  const url = c.toDataURL('image/jpeg', .82); artCache.set(t.id, url); return url;
+}
+
+/* ---------- живое облако (WebGL) ---------- */
+let analyser, freq, playing = false;
+(() => {
+  const c = $('cloud'), gl = c.getContext('webgl', {antialias:false});
+  if (!gl) return;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+  const p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision highp float;uniform vec2 R;uniform float T,E;uniform vec3 A,B;
+float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;float t=T*.06;
+vec2 q=vec2(fb(u*1.4+t),fb(u*1.4-t+5.2));
+vec2 w=vec2(fb(u*1.5+q*(2.2+E)+vec2(1.7,9.2)+t),fb(u*1.5+q*2.4+vec2(8.3,2.8)-t));
+float f=fb(u*1.3+w*2.);
+vec2 c=u-vec2(min(R.x/R.y,2.)*.28,.14);
+float m=smoothstep(1.25+E*.25,.05,length(c*vec2(.72,1.15))+(f-.5)*1.7+(q.x-.5)*.6);
+float L=1.-smoothstep(0.,.16,abs(fract(f*17.+t*2.)-.5));
+float v=m*(pow(f,2.2)*1.9+.05)+L*m*(.2+E*.35);
+v+=(h(gl_FragCoord.xy+fract(T))-.5)*.11;
+gl_FragColor=vec4(mix(B,A,clamp(v,0.,1.)),1.);}`));
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return;
+  gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(p, 'R'), uT = gl.getUniformLocation(p, 'T'), uE = gl.getUniformLocation(p, 'E'), uA = gl.getUniformLocation(p, 'A'), uB = gl.getUniformLocation(p, 'B');
+  let seen = true, energy = 0, time = 8, last = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver(e => seen = e[0].isIntersecting).observe(c);
+  function frame(now) {
+    if (!still) requestAnimationFrame(frame);
+    if (!seen || now - last < 33) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    let target = 0;
+    if (playing) {
+      if (analyser && current && !isSC(current)) { analyser.getByteFrequencyData(freq); target = freq.slice(0, 12).reduce((a, b) => a + b, 0) / 3060; }
+      else target = .32 + .18 * Math.sin(now / 240);
+    }
+    energy += (target - energy) * .15; time += dt * (1 + energy * 3);
+    const w = Math.round(c.clientWidth * .65), h = Math.round(c.clientHeight * .65);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform2f(uR, w, h); gl.uniform1f(uT, time); gl.uniform1f(uE, energy); gl.uniform3f(uA, ...themeRGB.acc); gl.uniform3f(uB, ...themeRGB.bg); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- плеер: свои файлы через <audio>, SoundCloud через официальный виджет ---------- */
+let current = null, queue = [], shuffle = false, repeat = 'off';
+let widget = null, ready = false, token = 0, pos = 0, dur = 0, counted = false, fails = 0, scTimer, sub = null;
+const isSC = id => id.startsWith('sc:');
+const say = msg => $('notice').textContent = msg;
+function setNow(title, artist) { $('ntitle').textContent = title; $('nartist').textContent = artist; }
+function count() { if (counted) return; counted = true; S.plays[current] = (S.plays[current] || 0) + 1; save(); }
+
+function stopAll() {
+  token++; clearTimeout(scTimer);
+  audio.pause(); if (audio.src) { URL.revokeObjectURL(audio.src); audio.removeAttribute('src'); audio.load(); }
+  widget = null; ready = false; $('frame').replaceChildren(); $('dock').hidden = true;
+  playing = false; pos = dur = 0; counted = false; sub = null;
+}
+function play(id, list) {
+  if (list) queue = list;
+  if (id === current && (widget || audio.src)) { toggle(); return; }
+  const t = byId(id); if (!t) return;
+  stopAll(); current = id; say('');
+  setNow(t.title, t.artist); dur = t.duration || 0; $('noteBtn').disabled = false;
+  try { navigator.mediaSession.metadata = new MediaMetadata({title:t.title, artist:t.artist}); } catch (e) {}
+  isSC(id) ? playSC(t, token) : playLocal(t, token);
+  sync();
+}
+function hookAnalyser() {
+  try {
+    if (!analyser) { const ctx = new AudioContext(), src = ctx.createMediaElementSource(audio); analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+      src.connect(analyser); analyser.connect(ctx.destination); freq = new Uint8Array(analyser.frequencyBinCount); }
+    analyser.context.resume();
+  } catch (e) {}
+}
+function playLocal(t, my) {
+  if (t.synth && !t.blob) { const d = synth({...t, seed:hash(t.id)}); t.blob = wav(d); t.peaks = peaksOf(d.samples); t.duration = d.samples.length / d.rate; }
+  if (my !== token) return;
+  hookAnalyser();
+  audio.src = URL.createObjectURL(t.blob); audio.volume = S.volume / 100; resume();
+}
+const resume = () => { analyser?.context.resume(); audio.play().catch(e => { if (e.name !== 'AbortError') say('Не получилось воспроизвести этот файл.'); }); };
+
+let apiPromise;
+function loadAPI() {
+  return apiPromise ||= new Promise((res, rej) => {
+    const s = el('script', {src:'https://w.soundcloud.com/player/api.js'});
+    s.onload = () => window.SC?.Widget ? res() : rej();
+    s.onerror = () => { apiPromise = null; s.remove(); rej(); };
+    document.head.append(s);
+  });
+}
+async function playSC(t, my) {
+  say('Подключаемся к SoundCloud…');
+  try { await loadAPI(); } catch (e) { if (my === token) say('SoundCloud недоступен. Проверь интернет. Раздел «Без интернета» играет и так.'); return; }
+  if (my !== token) return;
+  const frame = el('iframe', {title:'SoundCloud: ' + t.title, allow:'autoplay',
+    src:'https://w.soundcloud.com/player/?url=' + encodeURIComponent(t.url) + '&color=%23ffffff&auto_play=true&visual=false&show_comments=false&show_teaser=false&hide_related=true'});
+  $('frame').replaceChildren(frame); $('dock').hidden = false; $('sclink').href = t.url;
+  const w = window.SC.Widget(frame), E = window.SC.Widget.Events;
+  const on = (ev, fn) => w.bind(ev, data => { if (my === token) fn(data); });
+  widget = w;
+  scTimer = setTimeout(() => { if (my === token && !ready) say('SoundCloud долго не отвечает. Проверь интернет или открой трек по ссылке «открыть».'); }, 15000);
+  const meta = () => {
+    w.getDuration(ms => { if (my === token && ms) dur = ms / 1000; });
+    w.getCurrentSound(s => {
+      if (my !== token || !s?.title) return;
+      sub = s.title;
+      if (t.set) setNow(s.title, (s.user?.username || '') + ' · ' + t.artist);
+      else if (t.custom) { t.title = s.title; t.artist = s.user?.username || t.artist; delete t.custom; save(); setNow(t.title, t.artist); render(); }
+    });
+  };
+  on(E.READY, () => { ready = true; clearTimeout(scTimer); say(''); w.setVolume(S.volume); w.play(); meta(); });
+  on(E.PLAY, () => { playing = true; fails = 0; say(''); count(); meta(); sync(); });
+  on(E.PAUSE, () => { playing = false; sync(); });
+  on(E.PLAY_PROGRESS, d => { pos = d.currentPosition / 1000; progress(); });
+  on(E.FINISH, () => {
+    if (!t.set) return ended();
+    w.getSounds(list => w.getCurrentSoundIndex(i => { if (my === token && i >= list.length - 1) ended(); }));
+  });
+  on(E.ERROR, () => {
+    clearTimeout(scTimer); playing = false; sync();
+    if (++fails > 3) return say('Несколько треков подряд не открылись. Проверь интернет.');
+    say('«' + t.title + '» сейчас не играет: трек удалён или закрыт в твоём регионе. Включаем следующий…');
+    scTimer = setTimeout(() => { if (my === token) step(1, true); }, 2500);
+  });
+}
+function toggle() {
+  if (!current) return shuffleAll();
+  if (isSC(current)) { if (widget && ready) widget.toggle(); else if (!widget) { const id = current; current = null; play(id); } }
+  else audio.paused ? resume() : audio.pause();
+}
+function seekTo(s) {
+  if (!current) return;
+  s = Math.max(0, Math.min(dur ? dur - .2 : s, s));
+  if (isSC(current)) { if (widget && ready) { widget.seekTo(s * 1000); pos = s; } }
+  else if (audio.readyState) audio.currentTime = s;
+  progress();
+}
+function restart() { if (isSC(current)) { widget?.seekTo(0); widget?.play(); } else { audio.currentTime = 0; resume(); } counted = false; }
+function ended() { if (repeat === 'one') restart(); else step(1, true); }
+function step(dir, auto) {
+  if (!queue.length) return;
+  let i = queue.indexOf(current);
+  if (shuffle && queue.length > 1) { let j; do j = Math.floor(Math.random() * queue.length); while (j === i); i = j; }
+  else { i += dir; if (auto && i >= queue.length && repeat !== 'all') { playing = false; sync(); return; } i = (i + queue.length) % queue.length; }
+  if (queue[i] === current) restart(); else play(queue[i]);
+}
+// Внутри подборки кнопки листают её треки, на краях переходят дальше по очереди.
+function skip(dir) {
+  const t = current && byId(current);
+  if (t?.set && widget && ready) { const w = widget, my = token;
+    w.getSounds(list => w.getCurrentSoundIndex(i => { if (my !== token) return; if (i + dir >= 0 && i + dir < list.length) w.skip(i + dir); else step(dir); }));
+  } else step(dir);
+}
+function shuffleAll() {
+  const ids = all().filter(t => !t.set && t.cat !== 'demo').map(t => t.id);
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  if (current === ids[0]) ids.push(ids.shift());
+  play(ids[0], ids);
+}
+function progress() {
+  const v = dur ? Math.min(1, pos / dur) : 0;
+  $('cur').textContent = fmt(pos); $('dur').textContent = fmt(dur);
+  $('seek').value = v * 1000; $('seek').style.setProperty('--v', v * 100 + '%');
+  if ($('notes').open) drawWave();
+}
+function sync() {
+  $('toggle').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+  $('toggle').setAttribute('aria-label', playing ? 'Пауза' : 'Играть');
+  document.querySelectorAll('.card').forEach(c => {
+    const on = c.dataset.id === current; c.classList.toggle('on', on);
+    c.querySelector('i').innerHTML = on && playing ? ICON_PAUSE : ICON_PLAY;
+  });
+  progress();
+}
+audio.onplay = () => { playing = true; count(); sync(); };
+audio.onpause = () => { playing = false; sync(); };
+audio.ontimeupdate = audio.onloadedmetadata = () => { if (current && !isSC(current)) { pos = audio.currentTime; dur = audio.duration || dur; progress(); } };
+audio.onended = () => ended();
+$('toggle').onclick = toggle;
+$('next').onclick = () => skip(1);
+$('prev').onclick = () => { if (pos > 3) seekTo(0); else skip(-1); };
+$('shuffle').onclick = e => { shuffle = !shuffle; e.currentTarget.setAttribute('aria-pressed', shuffle); };
+$('shuffleAll').onclick = shuffleAll;
+$('repeat').onclick = e => { repeat = {off:'all', all:'one', one:'off'}[repeat]; const b = e.currentTarget;
+  b.dataset.mode = repeat; b.setAttribute('aria-pressed', repeat !== 'off');
+  b.setAttribute('aria-label', 'Повтор: ' + {off:'выключен', all:'весь список', one:'один трек'}[repeat]); };
+$('seek').oninput = e => seekTo(e.target.value / 1000 * dur);
+const vol = $('volume'); vol.value = S.volume; vol.style.setProperty('--v', S.volume + '%');
+vol.oninput = () => { S.volume = +vol.value; vol.style.setProperty('--v', S.volume + '%'); audio.volume = S.volume / 100; widget?.setVolume(S.volume); save(); };
+$('fold').onclick = e => { const small = $('dock').classList.toggle('small'); e.target.textContent = small ? 'развернуть' : 'свернуть'; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,button,a,dialog') || !current) return;
+  if (e.code === 'Space') { e.preventDefault(); toggle(); }
+  if (e.code === 'ArrowRight') seekTo(pos + 5);
+  if (e.code === 'ArrowLeft') seekTo(pos - 5);
+});
+
+/* ---------- витрина ---------- */
+let view = 'home', cat = '', query = '';
+const matches = t => !query || (t.title + ' ' + t.artist + ' ' + (CATS[t.cat] || '')).toLowerCase().includes(query);
+function confirmButton(label, ask, action) {
+  let armed = false, timer;
+  const b = el('button', {textContent:label, onclick:() => {
+    if (armed) { clearTimeout(timer); action(); return; }
+    armed = true; b.textContent = ask; timer = setTimeout(() => { armed = false; b.textContent = label; }, 3000); }});
+  return b;
+}
+async function remove(t) {
+  if (t.own) { try { await idb('readwrite', s => s.delete(t.id)); } catch (e) {} files = files.filter(x => x !== t); }
+  S.links = S.links.filter(x => x !== t);
+  delete S.likes[t.id]; delete S.comments[t.id]; delete S.plays[t.id];
+  S.playlists.forEach(p => p.ids = p.ids.filter(i => i !== t.id)); save();
+  queue = queue.filter(i => i !== t.id);
+  if (current === t.id) { stopAll(); current = null; setNow('Тишина', 'выбери трек'); $('noteBtn').disabled = true; }
+  render();
+}
+function card(t, ids, playlist) {
+  const liked = !!S.likes[t.id];
+  const like = el('button', {textContent:liked ? '♥' : '♡', 'aria-pressed':String(liked), 'aria-label':'Лайк: ' + t.title, onclick:() => {
+    if (S.likes[t.id]) delete S.likes[t.id]; else { S.likes[t.id] = Date.now(); keep(t); } save();
+    if (view === 'likes') return render();
+    const on = !!S.likes[t.id]; like.textContent = on ? '♥' : '♡'; like.setAttribute('aria-pressed', on); }});
+  const c = el('article', {className:'card'},
+    el('button', {className:'art', 'aria-label':'Играть: ' + t.title + ', ' + t.artist, onclick:() => play(t.id, ids)},
+      el('img', {src:art(t), alt:'', loading:'lazy'}), t.set ? el('span', {className:'badge', textContent:t.kind === 'artist' ? 'артист' : 'плейлист'}) : null, el('i', {innerHTML:ICON_PLAY})),
+    el('h3', {textContent:t.title}), el('div', {className:'who', textContent:t.artist}),
+    el('div', {className:'acts'}, like,
+      el('button', {textContent:'+', title:'В плейлист', 'aria-label':'В плейлист: ' + t.title, onclick:() => openPlaylists(t.id)}),
+      playlist ? el('button', {textContent:'убрать', onclick:() => { playlist.ids = playlist.ids.filter(i => i !== t.id); save(); render(); }})
+        : (t.own || t.cat === 'mine') ? confirmButton('удалить', 'точно?', () => remove(t)) : null));
+  c.dataset.id = t.id;
+  return c;
+}
+function section(title, list, playlist, ...extra) {
+  const ids = list.map(t => t.id);
+  return el('section', {className:'sec'},
+    el('div', {className:'sec-head'}, el('h2', {textContent:title}), el('small', {textContent:String(list.length).padStart(2, '0')}), ...extra),
+    el('div', {className:'grid'}, ...list.map(t => card(t, ids, playlist))));
+}
+const empty = text => el('div', {className:'empty', textContent:text});
+const scUrl = q => 'https://soundcloud.com/search' + (q ? '?q=' + encodeURIComponent(q) : '');
+const noResults = () => { const d = empty('Ничего не нашлось'); if (query) d.append(el('br'), el('a', {href:scUrl(query), target:'_blank', rel:'noopener', textContent:'Искать «' + query + '» на SoundCloud ↗'})); return d; };
+function render() {
+  const box = $('view'); box.replaceChildren();
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('hero').hidden = $('ticker').hidden = view !== 'home' || !!query;
+  if (view === 'home') {
+    box.append(el('div', {className:'chips'}, ...['', ...Object.keys(CATS)].filter(k => !k || all().some(t => t.cat === k)).map(k =>
+      el('button', {textContent:k ? CATS[k] : 'Всё', 'aria-pressed':String(k === cat), onclick:() => { cat = k; render(); }}))));
+    let n = 0;
+    for (const k of Object.keys(CATS)) { if (cat && cat !== k) continue; const list = all().filter(t => t.cat === k && matches(t)); if (list.length) { box.append(section(CATS[k], list)); n++; } }
+    if (!n) box.append(noResults());
+  } else if (view === 'likes') {
+    const list = Object.keys(S.likes).map(byId).filter(t => t && matches(t)).sort((a, b) => S.likes[b.id] - S.likes[a.id]);
+    box.append(list.length ? section('Лайки', list) : query ? noResults() : empty('Нажми ♡ на любом треке, и он появится здесь'));
+  } else if (view === 'mine') {
+    const list = [...S.links, ...files].filter(matches);
+    box.append(list.length ? section('Моё', list) : query ? noResults() : empty('Нажми «Добавить»: вставь ссылки SoundCloud или выбери файлы'));
+  } else if (view === 'friends') {
+    friendsView(box);
+  } else {
+    const name = el('input', {type:'text', maxLength:60, placeholder:'Название плейлиста', 'aria-label':'Название плейлиста', id:'newpl'});
+    box.append(el('form', {className:'row', style:'padding-top:20px;max-width:520px', onsubmit:e => { e.preventDefault(); if (createPlaylist(name.value)) render(); }}, name, el('button', {textContent:'Создать'})));
+    if (!S.playlists.length) box.append(empty('Плейлистов пока нет'));
+    S.playlists.forEach(p => {
+      const list = p.ids.map(byId).filter(Boolean);
+      box.append(section(p.name, list.filter(matches), p,
+        el('button', {className:'solid', textContent:'Слушать', disabled:!list.length, onclick:() => { if (current === list[0].id) current = null; play(list[0].id, list.map(t => t.id)); }}),
+        confirmButton('Удалить плейлист', 'Точно удалить?', () => { S.playlists = S.playlists.filter(x => x !== p); save(); render(); })));
+    });
+  }
+  sync();
+}
+function route() { const h = location.hash.slice(1); view = ['home','likes','playlists','friends','mine'].includes(h) ? h : 'home'; render(); scrollTo(0, 0); }
+addEventListener('hashchange', route);
+$('search').oninput = e => { query = e.target.value.trim().toLowerCase(); $('scsearch').href = scUrl(e.target.value.trim()); render(); };
+
+/* ---------- плейлисты ---------- */
+let plTrack = null;
+function createPlaylist(name, id) { name = name.trim(); if (!name) return false; S.playlists.push({id:'p' + Date.now(), name, ids:id ? [id] : []}); save(); return true; }
+function plDialog() {
+  $('pllist').replaceChildren(...(S.playlists.length ? S.playlists.map(p => el('label', {className:'check'},
+    el('input', {type:'checkbox', id:'chk-' + p.id, checked:p.ids.includes(plTrack), onchange:e => { p.ids = p.ids.filter(i => i !== plTrack); if (e.target.checked) { p.ids.push(plTrack); keep(byId(plTrack)); } save(); }}), p.name)) : [el('span', {textContent:'Плейлистов пока нет, создай первый.'})]));
+}
+function openPlaylists(id) { plTrack = id; $('plname').value = ''; plDialog(); $('pldlg').showModal(); }
+$('plform').onsubmit = e => { e.preventDefault(); if (createPlaylist($('plname').value, plTrack)) { $('plname').value = ''; plDialog(); } };
+$('plclose').onclick = () => $('pldlg').close();
+$('pldlg').onclose = () => { if (view === 'playlists') render(); };
+
+/* ---------- заметки по таймкодам ---------- */
+let noteTrack = null;
+function drawWave() {
+  const t = byId(noteTrack), c = $('wave'); if (!t?.peaks || c.hidden) return;
+  const W = c.clientWidth, H = c.clientHeight; c.width = W; c.height = H; const g = c.getContext('2d'), n = Math.min(BARS, Math.floor(W / 3)), bw = W / n;
+  const done = current === noteTrack && dur ? pos / dur : 0;
+  for (let i = 0; i < n; i++) { const h = Math.max(2, t.peaks[Math.floor(i / n * t.peaks.length)] * H); const on = i / n < done; g.globalAlpha = on ? 1 : .3; g.fillStyle = on ? theme.acc : theme.fg; g.fillRect(i * bw, (H - h) / 2, Math.max(1, bw - 1.2), h); }
+  g.globalAlpha = 1;
+}
+function noteList() {
+  const list = S.comments[noteTrack] || [];
+  $('notelist').replaceChildren(...list.map(c => el('div', {className:'comment'},
+    el('button', {textContent:fmt(c.t), onclick:() => { if (current !== noteTrack) return say(''); seekTo(c.t); }}),
+    el('span', {textContent:c.text}),
+    el('button', {textContent:'✕', 'aria-label':'Удалить заметку', onclick:() => { S.comments[noteTrack] = S.comments[noteTrack].filter(x => x.id !== c.id); save(); noteList(); }}))));
+}
+$('noteBtn').onclick = () => {
+  noteTrack = current; const t = byId(current);
+  $('noteh').textContent = (t.set && sub) || t.title; $('wave').hidden = !t.peaks; $('notetext').value = '';
+  noteList(); $('notes').showModal(); drawWave();
+};
+$('noteform').onsubmit = e => { e.preventDefault(); const text = $('notetext').value.trim(); if (!text) return;
+  (S.comments[noteTrack] ||= []).push({id:Date.now(), t:current === noteTrack ? pos : 0, text}); S.comments[noteTrack].sort((a, b) => a.t - b.t); save(); $('notetext').value = ''; noteList(); };
+$('wave').onclick = e => { if (current === noteTrack) { const b = e.currentTarget.getBoundingClientRect(); seekTo((e.clientX - b.left) / b.width * dur); } };
+$('noteclose').onclick = () => $('notes').close();
+
+/* ---------- добавление ссылок и файлов ---------- */
+let dropped = null, busy = false;
+const upError = m => { $('uperr').textContent = m; $('uperr').hidden = !m; };
+function openAdd() { if ($('add').open) return; $('addform').reset(); dropped = null; upError(''); $('add').showModal(); }
+$('addBtn').onclick = openAdd;
+$('addcancel').onclick = () => $('add').close();
+$('add').addEventListener('cancel', e => { if (busy) e.preventDefault(); });
+$('file').onchange = () => { dropped = null; upError(''); };
+function parseLink(text) {
+  let u; try { u = new URL(/^https?:\/\//i.test(text) ? text : 'https://' + text); } catch (e) { return null; }
+  if (!/^(www\.|m\.)?soundcloud\.com$/i.test(u.hostname)) return null;
+  let parts = u.pathname.split('/').filter(Boolean);
+  if (parts.length === 2 && ['tracks', 'popular-tracks', 'albums', 'reposts', 'likes'].includes(parts[1])) parts = parts.slice(0, 1);
+  if (!parts.length || ['search', 'discover', 'you', 'stream', 'charts', 'upload', 'pages', 'stations', 'tags', 'jobs', 'feed'].includes(parts[0])) return null;
+  const artist = parts.length === 1, set = parts.length >= 3 && parts[1] === 'sets';
+  if (!artist && !set && !(parts.length >= 2 && parts[1] !== 'sets')) return null;
+  const path = parts.join('/'), pretty = s => { try { s = decodeURIComponent(s); } catch (e) {} return s.replace(/[-_]+/g, ' '); };
+  return {id:'sc:' + path, url:'https://soundcloud.com/' + path, cat:'mine', set:set || artist, kind:artist ? 'artist' : undefined, custom:true,
+    title:pretty(parts[artist ? 0 : set ? 2 : 1]), artist:artist ? 'страница артиста' : pretty(parts[0])};
+}
+$('addform').onsubmit = async e => {
+  e.preventDefault(); if (busy) return;
+  const lines = $('links').value.split(/\s+/).filter(Boolean), list = dropped || [...$('file').files];
+  if (!lines.length && !list.length) return upError('Вставь ссылку или выбери файл.');
+  busy = true; $('addsave').disabled = $('addcancel').disabled = true; upError('');
+  const bad = [], badLines = []; let added = 0, known = 0, unsaved = false;
+  try {
+    for (const line of lines) { const t = parseLink(line);
+      if (!t) { bad.push(line); badLines.push(line); } else if (byId(t.id)) known++; else { S.links.unshift(t); added++; } }
+    save();
+    if (list.length) {
+      const ctx = new OfflineAudioContext(1, 1, 22050);
+      for (const [i, f] of list.entries()) {
+        try {
+          if (f.size > 60 * 1024 * 1024) throw new Error('big');
+          const buf = await ctx.decodeAudioData(await f.arrayBuffer());
+          const t = {id:'u' + Date.now() + '-' + i, own:true, cat:'mine', created:Date.now() + i, blob:f, title:f.name.replace(/\.[^.]+$/, '').slice(0, 100) || 'Без названия',
+            artist:$('fartist').value.trim() || 'Ты', duration:buf.duration, peaks:peaksOf(buf.getChannelData(0))};
+          try { await idb('readwrite', s => s.put(t)); } catch (x) { unsaved = true; }
+          files.unshift(t); added++;
+        } catch (x) { bad.push(f.name + (x.message === 'big' ? ' (больше 60 МБ)' : ' (формат не читается)')); }
+      }
+    }
+    if (added) { query = ''; $('search').value = ''; if (location.hash === '#mine') render(); else location.hash = 'mine'; }
+    say(unsaved ? 'Файл не удалось сохранить, он пропадёт после закрытия.' : added ? 'Добавлено: ' + added : '');
+    if (bad.length) { $('links').value = badLines.join('\n'); $('file').value = ''; dropped = null;
+      upError('Не добавлено: ' + bad.join(', ') + '. Нужна полная ссылка вида soundcloud.com/артист/трек или аудиофайл.'); }
+    else { $('add').close(); if (!added && known) say('Эти треки уже есть в облаке.'); }
+  } finally { busy = false; $('addsave').disabled = $('addcancel').disabled = false; }
+};
+let depth = 0;
+const hasFiles = e => e.dataTransfer?.types.includes('Files');
+addEventListener('dragenter', e => { if (hasFiles(e)) { depth++; document.body.classList.add('dragging'); } });
+addEventListener('dragleave', e => { if (hasFiles(e) && --depth <= 0) { depth = 0; document.body.classList.remove('dragging'); } });
+addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+addEventListener('drop', e => {
+  if (!hasFiles(e)) return; e.preventDefault(); depth = 0; document.body.classList.remove('dragging');
+  if (busy || document.querySelector('#pldlg[open],#notes[open]')) return;
+  const list = [...e.dataTransfer.files].filter(f => f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|flac|aac|opus)$/i.test(f.name));
+  openAdd();
+  if (!list.length) return upError('Это не аудиофайл.');
+  dropped = list; upError('');
+  try { const dt = new DataTransfer(); list.forEach(f => dt.items.add(f)); $('file').files = dt.files; } catch (x) {}
+});
+
+
+/* ---------- друзья: обмен кодами, сервер не нужен ---------- */
+const toB64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const fromB64 = str => Uint8Array.from(atob(str.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function pack(obj) {
+  const raw = new TextEncoder().encode(JSON.stringify(obj));
+  if (!window.CompressionStream) return 'LC0.' + toB64(raw);
+  const cs = new CompressionStream('deflate-raw'), w = cs.writable.getWriter(); w.write(raw); w.close();
+  return 'LC1.' + toB64(new Uint8Array(await new Response(cs.readable).arrayBuffer()));
+}
+async function unpack(code) {
+  code = code.replace(/\s+/g, ''); const tag = code.slice(0, 4);
+  if (code.length > 400000 || (tag !== 'LC0.' && tag !== 'LC1.')) throw new Error('format');
+  let bytes = fromB64(code.slice(4));
+  if (tag === 'LC1.') {
+    const rd = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = []; let n = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; n += value.length; if (n > 3e6) throw new Error('big'); parts.push(value); }
+    bytes = new Uint8Array(n); let o = 0; for (const x of parts) { bytes.set(x, o); o += x.length; }
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+// Всё, что пришло от друга, считаем недоверенным: ссылку пересобираем из проверенного пути.
+function cleanTrack(o) {
+  if (!o || typeof o.url !== 'string') return null;
+  const m = /^https:\/\/soundcloud\.com\/([A-Za-z0-9_\-.%~]+(?:\/[A-Za-z0-9_\-.%~]+){0,2})\/?$/.exec(o.url); if (!m) return null;
+  return {id:'sc:' + m[1], url:'https://soundcloud.com/' + m[1], title:String(o.title || m[1]).slice(0, 120), artist:String(o.artist || '').slice(0, 80), set:!!o.set, kind:o.kind === 'artist' ? 'artist' : undefined, cat:'friend'};
+}
+function cleanFriend(d) {
+  if (!d || d.v !== 1 || typeof d.id !== 'string' || !/^[a-z0-9]{6,16}$/.test(d.id) || typeof d.name !== 'string' || !d.name.trim()) throw new Error('format');
+  const tr = a => (Array.isArray(a) ? a : []).slice(0, 400).map(cleanTrack).filter(Boolean);
+  return {id:d.id, name:d.name.trim().slice(0, 40), likes:tr(d.likes),
+    playlists:(Array.isArray(d.playlists) ? d.playlists : []).slice(0, 30).map(p => ({name:String(p && p.name || 'Плейлист').slice(0, 60), tracks:tr(p && p.tracks)})).filter(p => p.tracks.length)};
+}
+function mineExport() {
+  const slim = t => ({url:t.url, title:t.title, artist:t.artist, set:t.set || undefined, kind:t.kind}), sc = t => t && t.id.startsWith('sc:');
+  return {v:1, id:S.profile.id, name:S.profile.name,
+    likes:Object.keys(S.likes).sort((a, b) => S.likes[b] - S.likes[a]).map(byId).filter(sc).slice(0, 400).map(slim),
+    playlists:S.playlists.map(p => ({name:p.name, tracks:p.ids.map(byId).filter(sc).slice(0, 300).map(slim)})).filter(p => p.tracks.length).slice(0, 30)};
+}
+async function addFriend(code) {
+  const d = cleanFriend(await unpack(code));
+  if (d.id === S.profile.id) throw new Error('self');
+  const i = S.friends.findIndex(f => f.id === d.id), f = {...d, added:i >= 0 ? S.friends[i].added : Date.now(), updated:Date.now()};
+  if (i >= 0) S.friends[i] = f; else S.friends.unshift(f);
+  save(); rebuildExt(); return {f, again:i >= 0};
+}
+function friendsView(box) {
+  const name = el('input', {type:'text', id:'myname', maxLength:40, value:S.profile.name || '', placeholder:'Как тебя зовут', 'aria-label':'Твоё имя'});
+  const mycode = el('textarea', {id:'mycode', readOnly:true, rows:3, 'aria-label':'Твой код'});
+  const copy = el('button', {className:'solid', textContent:'Скопировать код', disabled:!S.profile.name});
+  const cmsg = el('p', {className:'hint'});
+  const mk = async () => { mycode.value = S.profile.name ? await pack(mineExport()) : ''; };
+  name.oninput = () => { S.profile.name = name.value.trim(); save(); copy.disabled = !S.profile.name; cmsg.textContent = ''; mk(); };
+  copy.onclick = async () => { await mk(); try { await navigator.clipboard.writeText(mycode.value); cmsg.textContent = 'Код скопирован. Отправь его другу.'; } catch (e) { mycode.select(); cmsg.textContent = 'Код выделен, нажми Ctrl+C.'; } };
+  mk();
+  const fcode = el('textarea', {id:'fcode', rows:3, placeholder:'LC1.…', 'aria-label':'Код друга'});
+  const fmsg = el('p', {className:'hint', role:'alert'});
+  const form = el('form', {className:'panel', onsubmit:async e => {
+    e.preventDefault(); if (!fcode.value.trim()) return fmsg.textContent = 'Вставь код друга.';
+    try { const {f, again} = await addFriend(fcode.value); say(again ? 'Обновили данные друга: ' + f.name : 'Друг добавлен: ' + f.name); render(); }
+    catch (x) { fmsg.textContent = x.message === 'self' ? 'Это твой собственный код.' : 'Код не подходит. Скопируй его целиком, он начинается с LC1.'; }
+  }}, el('h2', {textContent:'Добавить друга'}), el('label', {className:'field'}, 'Код друга', fcode),
+    el('div', {className:'row'}, el('button', {className:'solid', textContent:'Добавить'})), fmsg,
+    el('p', {className:'hint', textContent:'Тот же код обновляет данные друга: попроси новый, когда у него появятся новые лайки.'}));
+  box.append(el('div', {className:'fgrid'},
+    el('div', {className:'panel'}, el('h2', {textContent:'Твой профиль'}), el('label', {className:'field'}, 'Имя', name), el('label', {className:'field'}, 'Твой код', mycode),
+      el('div', {className:'row'}, copy), cmsg,
+      el('p', {className:'hint', textContent:'В коде твои лайки и плейлисты из SoundCloud. Файлы с компьютера не передаются. Друзья видят только то, что было в коде на момент отправки.'})), form));
+  if (!S.friends.length) box.append(empty('Друзей пока нет. Обменяйтесь кодами, и вы увидите лайки и плейлисты друг друга.'));
+  S.friends.forEach(f => {
+    const likes = f.likes.map(t => byId(t.id)).filter(Boolean), common = f.likes.filter(t => S.likes[t.id]).length;
+    box.append(section(f.name + ' · лайки', likes, null,
+      el('small', {textContent:'общих лайков: ' + common}),
+      el('button', {className:'solid', textContent:'Слушать', disabled:!likes.length, onclick:() => { if (current === likes[0].id) current = null; play(likes[0].id, likes.map(t => t.id)); }}),
+      confirmButton('Убрать из друзей', 'Точно убрать?', () => { S.friends = S.friends.filter(x => x !== f); save(); rebuildExt(); render(); })));
+    f.playlists.forEach(p => box.append(section(f.name + ' · ' + p.name, p.tracks.map(t => byId(t.id)).filter(Boolean), null,
+      el('button', {textContent:'Забрать себе', onclick:() => {
+        p.tracks.forEach(t => keep(byId(t.id)));
+        S.playlists.push({id:'p' + Date.now(), name:p.name + ' · ' + f.name, ids:p.tracks.map(t => t.id)}); save();
+        say('Плейлист «' + p.name + '» теперь у тебя во вкладке «Плейлисты».'); }}))));
+  });
+}
+
+/* ---------- снег и дождь ---------- */
+let FX = {mode:'off', dens:3};
+try { const f = JSON.parse(localStorage.getItem('livingcloud-fx') || 'null'); if (f && ['off','snow','rain'].includes(f.mode) && f.dens >= 1 && f.dens <= 5) FX = {mode:f.mode, dens:f.dens | 0}; } catch (e) {}
+const saveFx = () => { try { localStorage.setItem('livingcloud-fx', JSON.stringify(FX)); } catch (e) {} };
+(() => {
+  const cv = $('fx'), g = cv.getContext('2d'); let P = [], W = 0, H = 0, raf = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  const spawn = () => { const n = FX.dens * (FX.mode === 'rain' ? 90 : 60); P = Array.from({length:n}, () => mk(true)); };
+  const mk = any => FX.mode === 'rain'
+    ? {x:Math.random() * (W + 200) - 100, y:any ? Math.random() * H : -20, v:14 + Math.random() * 10, l:10 + Math.random() * 14}
+    : {x:Math.random() * W, y:any ? Math.random() * H : -10, v:.6 + Math.random() * 1.6, r:1 + Math.random() * 3, p:Math.random() * 6.28, s:.4 + Math.random() * .8};
+  function frame(t) {
+    g.clearRect(0, 0, W, H);
+    if (FX.mode === 'rain') { g.strokeStyle = theme.acc; g.globalAlpha = .45; g.lineWidth = 1; g.beginPath();
+      for (const p of P) { g.moveTo(p.x, p.y); g.lineTo(p.x - 2.4, p.y + p.l); p.y += p.v; p.x -= .6; if (p.y > H) Object.assign(p, mk(false)); }
+      g.stroke(); }
+    else { g.fillStyle = light() ? '#556' : '#fff'; g.globalAlpha = .85;
+      for (const p of P) { g.beginPath(); g.arc(p.x + Math.sin(t / 900 * p.s + p.p) * 14, p.y, p.r, 0, 6.283); g.fill(); p.y += p.v; if (p.y > H + 5) Object.assign(p, mk(false)); } }
+    raf = requestAnimationFrame(frame);
+  }
+  const light = () => document.documentElement.hasAttribute('data-light');
+  window.setFx = () => {
+    cancelAnimationFrame(raf); g.clearRect(0, 0, W, H); size();
+    if (FX.mode === 'off') return;
+    spawn(); if (still) { frame(0); cancelAnimationFrame(raf); } else raf = requestAnimationFrame(frame);
+  };
+  addEventListener('resize', () => { if (FX.mode !== 'off') setFx(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (FX.mode !== 'off' && !still) raf = requestAnimationFrame(frame); });
+  setFx();
+})();
+{ const gl = $('garland'), cols = ['#ff2fb3', '#ffe14d', '#38f9d7', '#7b5cff', '#ff5a36']; const n = Math.max(10, Math.round(innerWidth / 48));
+  for (let i = 0; i < n; i++) { const b = document.createElement('i'); b.style.setProperty('--c', cols[i % cols.length]); b.style.setProperty('--d', (i * 0.23 % 1.1).toFixed(2) + 's'); gl.append(b); } }
+
+/* ---------- окно тем ---------- */
+function fxMark() {
+  document.querySelectorAll('#fxmode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === FX.mode)));
+  $('fxdens').value = FX.dens;
+}
+function setTab(fx) { $('panc').hidden = fx; $('panf').hidden = !fx; $('tabc').setAttribute('aria-selected', String(!fx)); $('tabf').setAttribute('aria-selected', String(fx)); }
+$('tabc').onclick = () => setTab(false); $('tabf').onclick = () => setTab(true);
+document.querySelectorAll('#fxmode button').forEach(b => b.onclick = () => { FX.mode = b.dataset.m; saveFx(); setFx(); fxMark(); });
+$('fxdens').oninput = e => { FX.dens = +e.target.value; saveFx(); setFx(); };
+function themeDialog() {
+  setTab(false); fxMark();
+  const mark = () => {
+    document.querySelectorAll('.swatch').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === theme.key)));
+    $('cbg').value = theme.bg; $('cfg').value = theme.fg; $('cacc').value = theme.acc;
+  };
+  $('themelist').replaceChildren(...Object.entries(THEMES).map(([key, t]) => {
+    const b = el('button', {className:'swatch', onclick:() => { applyTheme({key, ...t}, true); if (key === 'ny' && FX.mode === 'off') { FX.mode = 'snow'; saveFx(); setFx(); fxMark(); } mark(); }},
+      el('span', {className:'sw'}, ...[t.bg, t.fg, t.acc].map(c => { const i = el('i'); i.style.background = c; return i; })), t.name);
+    b.dataset.key = key; return b;
+  }));
+  mark();
+  const custom = () => { if ([$('cbg'), $('cfg'), $('cacc')].every(i => HEX.test(i.value))) { applyTheme({key:'custom', name:'Свои цвета', bg:$('cbg').value, fg:$('cfg').value, acc:$('cacc').value}, true);
+    document.querySelectorAll('.swatch').forEach(b => b.setAttribute('aria-pressed', 'false')); } };
+  ['cbg', 'cfg', 'cacc'].forEach(id => $(id).oninput = custom);
+}
+$('themeBtn').onclick = () => { themeDialog(); $('themedlg').showModal(); };
+$('themeclose').onclick = () => $('themedlg').close();
+
+/* ---------- запуск ---------- */
+const names = [...new Set(CATALOG.filter(t => !t.set || t.kind === 'artist').map(t => t.kind === 'artist' ? t.title : t.artist))].join('  ✦  ') + '  ✦  ';
+$('ticker').firstChild.textContent = names + names;
+route();
+idb('readonly', s => s.getAll()).then(list => {
+  files = list.sort((a, b) => b.created - a.created).map(t => ({...t, cat:'mine'})); render();
+}).catch(() => say('Хранилище недоступно: свои файлы пропадут после закрытия.'));
+if (location.hostname === '127.0.0.1') { try { new EventSource('/alive'); } catch (e) {} }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+ "appId": "app.livingcloud.player",
+ "appName": "LivingCloud",
+ "webDir": "www",
+ "backgroundColor": "#000000",
+ "server": {
+  "androidScheme": "https",
+  "allowNavigation": [
+   "*.soundcloud.com",
+   "soundcloud.com"
+  ]
+ },
+ "android": {
+  "allowMixedContent": false
+ }
+}
